@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>سكني 2.0 — Airbnb للسكن الطلابي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   DESIGN SYSTEM — Deep Navy + Electric Gold
+   "Airbnb للسكن الطلابي في مصر"
+   ===================================================== */
+:root {
+  /* Brand */
+  --navy:       #0f1729;
+  --navy2:      #1a2540;
+  --navy3:      #243052;
+  --navy-light: #2e3d6b;
+  --gold:       #ffd700;
+  --gold2:      #ffec6e;
+  --gold-dim:   #c9a800;
+  --gold-glow:  rgba(255,215,0,0.25);
+  /* Neutrals — Student (light) */
+  --s-bg:       #f0f2f8;
+  --s-bg2:      #e8ebf5;
+  --s-card:     #ffffff;
+  --s-border:   #dde2f0;
+  --s-text:     #0f1729;
+  --s-text2:    #4a5278;
+  --s-text3:    #8a91b0;
+  /* Semantic */
+  --green:      #22c55e;
+  --red:        #ef4444;
+  --blue:       #3b82f6;
+  --orange:     #f97316;
+  /* Misc */
+  --radius:     14px;
+  --radius-lg:  22px;
+  --radius-xl:  32px;
+  --shadow-s:   0 2px 12px rgba(15,23,41,0.08);
+  --shadow-m:   0 8px 32px rgba(15,23,41,0.12);
+  --shadow-l:   0 20px 60px rgba(15,23,41,0.18);
+  --shadow-gold:0 8px 32px rgba(255,215,0,0.3);
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--navy);color:#fff;overflow-x:hidden;cursor:default;}
+img{display:block;max-width:100%;}
+
+/* =====================================================  SCREENS */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* =====================================================  ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.88)}to{opacity:1;transform:scale(1)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px var(--gold-glow)}50%{box-shadow:0 0 40px rgba(255,215,0,0.5),0 0 80px rgba(255,215,0,0.2)}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* =====================================================  SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--navy-light);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-dim)}
+
+/* =====================================================  CUSTOM CURSOR */
+.cursor-dot{
+  width:8px;height:8px;background:var(--gold);border-radius:50%;
+  position:fixed;pointer-events:none;z-index:9999;
+  transition:transform 0.1s;mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:32px;height:32px;border:1.5px solid var(--gold);border-radius:50%;
+  position:fixed;pointer-events:none;z-index:9998;
+  transition:all 0.15s ease;opacity:0.6;
+}
+
+/* =====================================================  BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;border-radius:12px;border:none;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;background:rgba(255,255,255,0);
+  transition:background 0.2s;
+}
+.btn:hover::after{background:rgba(255,255,255,0.08);}
+.btn:active{transform:scale(0.97);}
+
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:var(--navy);box-shadow:var(--shadow-gold);
+}
+.btn-gold:hover{box-shadow:0 12px 40px rgba(255,215,0,0.5);transform:translateY(-2px);}
+
+.btn-outline-gold{
+  background:transparent;border:1.5px solid rgba(255,215,0,0.4);
+  color:var(--gold);
+}
+.btn-outline-gold:hover{border-color:var(--gold);background:rgba(255,215,0,0.06);}
+
+.btn-navy{
+  background:var(--navy2);border:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+}
+.btn-navy:hover{background:var(--navy3);}
+
+.btn-ghost{
+  background:transparent;color:var(--s-text3);
+}
+.btn-ghost:hover{color:var(--s-text);background:var(--s-bg2);}
+
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{box-shadow:0 4px 20px rgba(34,197,94,0.4);}
+.btn-red{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.2);}
+.btn-red:hover{background:rgba(239,68,68,0.2);}
+
+.btn-lg{padding:16px 36px;font-size:16px;border-radius:14px;}
+.btn-sm{padding:8px 16px;font-size:12px;border-radius:10px;}
+.btn-full{width:100%;}
+.btn-icon{padding:10px;border-radius:10px;}
+
+/* =====================================================  INPUTS */
+.field{display:flex;flex-direction:column;gap:6px;}
+.field-label{font-size:12px;font-weight:700;color:var(--s-text2);}
+.field-input,.field-select,.field-textarea{
+  padding:13px 16px;border-radius:12px;
+  border:1.5px solid var(--s-border);
+  background:var(--s-bg);font-family:'Cairo',sans-serif;
+  font-size:14px;color:var(--s-text);outline:none;
+  transition:var(--transition);direction:rtl;width:100%;
+}
+.field-input:focus,.field-select:focus,.field-textarea:focus{
+  border-color:var(--navy);background:#fff;
+  box-shadow:0 0 0 4px rgba(15,23,41,0.06);
+}
+.field-input.dark,.field-select.dark,.field-textarea.dark{
+  background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.1);
+  color:#fff;
+}
+.field-input.dark::placeholder{color:rgba(255,255,255,0.3);}
+.field-input.dark:focus,.field-select.dark:focus{
+  border-color:var(--gold);background:rgba(255,215,0,0.04);
+  box-shadow:0 0 0 4px rgba(255,215,0,0.08);
+}
+.field-textarea{resize:vertical;min-height:90px;padding-top:12px;}
+.field-select{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a91b0' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 14px center;
+  padding-left:36px;
+}
+
+/* =====================================================  CARDS */
+.card{
+  background:var(--s-card);border-radius:var(--radius-lg);
+  border:1px solid var(--s-border);box-shadow:var(--shadow-s);
+}
+.card-dark{
+  background:var(--navy2);border-radius:var(--radius-lg);
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+/* =====================================================  BADGE */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;
+}
+.badge-gold{background:rgba(255,215,0,0.15);color:var(--gold);}
+.badge-green{background:rgba(34,197,94,0.12);color:var(--green);}
+.badge-red{background:rgba(239,68,68,0.12);color:var(--red);}
+.badge-blue{background:rgba(59,130,246,0.12);color:var(--blue);}
+.badge-gray{background:var(--s-bg2);color:var(--s-text2);}
+
+/* =====================================================  TOAST */
+#toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  padding:12px 24px;border-radius:100px;
+  font-size:13px;font-weight:700;white-space:nowrap;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:9990;display:flex;align-items:center;gap:8px;
+  box-shadow:var(--shadow-l);
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+#toast.success{background:var(--green);color:#fff;}
+#toast.error{background:var(--red);color:#fff;}
+#toast.info{background:var(--navy2);color:var(--gold);border:1px solid rgba(255,215,0,0.2);}
+
+/* =====================================================  MODAL */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(5,10,24,0.8);backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.overlay.open{display:flex;animation:fadeIn 0.25s ease;}
+.modal-box{
+  background:#fff;border-radius:var(--radius-xl);
+  width:100%;max-width:460px;padding:36px 32px;
+  position:relative;animation:scaleIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  max-height:92vh;overflow-y:auto;
+}
+.modal-box.dark-modal{
+  background:var(--navy2);border:1px solid rgba(255,255,255,0.08);
+}
+.modal-close{
+  position:absolute;top:16px;left:16px;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--s-bg);border:none;cursor:pointer;
+  font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);color:var(--s-text);
+}
+.modal-close.dark{background:rgba(255,255,255,0.08);color:#fff;}
+.modal-close:hover{transform:rotate(90deg);background:var(--s-bg2);}
+
+/* =====================================================  LOADER */
+.loader{
+  width:20px;height:20px;border:2px solid rgba(255,215,0,0.2);
+  border-top-color:var(--gold);border-radius:50%;
+  animation:spin 0.7s linear infinite;display:inline-block;
+}
+
+/* =====================================================  TABS */
+.tabs{
+  display:flex;background:rgba(255,255,255,0.06);
+  border-radius:12px;padding:4px;gap:2px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.tab{
+  flex:1;padding:9px 16px;border-radius:9px;border:none;
+  background:transparent;font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;color:rgba(255,255,255,0.45);
+  cursor:pointer;transition:var(--transition);
+}
+.tab.active{background:var(--gold);color:var(--navy);}
+.tab:not(.active):hover{color:rgba(255,255,255,0.8);}
+
+.tabs-light{background:var(--s-bg2);border:1px solid var(--s-border);}
+.tabs-light .tab{color:var(--s-text2);}
+.tabs-light .tab.active{background:var(--navy);color:#fff;}
+.tabs-light .tab:not(.active):hover{color:var(--s-text);}
+
+/* ============================================================
+   SCREEN 0: LANDING PAGE
+   ============================================================ */
+#screen-land{background:var(--navy);position:relative;}
+
+/* NAV */
+.land-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s ease;
+}
+.land-nav.scrolled{
+  background:rgba(10,15,30,0.95);backdrop-filter:blur(20px);
+  padding:12px 48px;border-bottom:1px solid rgba(255,215,0,0.1);
+}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.nav-logo{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:'Tajawal',sans-serif;font-size:20px;font-weight:900;color:var(--navy);
+  box-shadow:var(--shadow-gold);
+}
+.nav-wordmark{font-family:'Tajawal',sans-serif;font-size:22px;font-weight:900;color:#fff;}
+.nav-wordmark span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:8px;}
+.nav-link{
+  padding:9px 18px;border-radius:10px;border:none;background:transparent;
+  font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;
+  color:rgba(255,255,255,0.6);cursor:pointer;transition:var(--transition);
+}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,0.06);}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:120px 48px 80px;text-align:center;position:relative;
+  overflow:hidden;
+}
+.hero-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{
+  position:absolute;width:2px;height:2px;background:var(--gold);
+  border-radius:50%;opacity:0;animation:float 4s ease-in-out infinite;
+}
+/* Gradient orbs */
+.orb{
+  position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;
+  pointer-events:none;
+}
+.orb-1{width:600px;height:600px;background:var(--gold);top:-200px;right:-200px;}
+.orb-2{width:400px;height:400px;background:#3b82f6;bottom:-100px;left:-100px;}
+.orb-3{width:300px;height:300px;background:var(--gold);bottom:100px;right:100px;opacity:0.08;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);
+  padding:8px 20px;border-radius:100px;
+  font-size:13px;color:var(--gold);font-weight:700;margin-bottom:32px;
+  animation:fadeUp 0.6s 0.2s ease both;
+}
+.hero-h1{
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(42px,6.5vw,88px);
+  font-weight:900;line-height:1.05;
+  color:#fff;margin-bottom:24px;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.hero-h1 .gold-text{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,#ffb700 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:18px;color:rgba(255,255,255,0.55);
+  max-width:560px;margin:0 auto 48px;line-height:1.8;
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+
+/* SEARCH HERO */
+.hero-search{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-xl);padding:8px;
+  display:flex;gap:8px;align-items:center;
+  max-width:700px;width:100%;margin:0 auto 48px;
+  animation:fadeUp 0.7s 0.5s ease both;
+  backdrop-filter:blur(10px);
+}
+.hero-search-input{
+  flex:1;background:transparent;border:none;
+  font-family:'Cairo',sans-serif;font-size:15px;
+  color:#fff;outline:none;padding:12px 16px;direction:rtl;
+}
+.hero-search-input::placeholder{color:rgba(255,255,255,0.35);}
+.hero-search-divider{width:1px;height:32px;background:rgba(255,255,255,0.12);}
+.hero-search-select{
+  background:transparent;border:none;
+  font-family:'Cairo',sans-serif;font-size:13px;
+  color:rgba(255,255,255,0.6);outline:none;cursor:pointer;
+  padding:12px 16px;direction:rtl;
+}
+.hero-search-select option{background:var(--navy2);color:#fff;}
+
+/* COUNTER SECTION */
+.hero-stats{
+  display:flex;justify-content:center;gap:48px;
+  animation:fadeUp 0.7s 0.6s ease both;
+}
+.hero-stat{text-align:center;}
+.hero-stat-num{
+  font-family:'Tajawal',sans-serif;
+  font-size:36px;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px;font-weight:600;}
+
+/* TICKER */
+.hero-ticker{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(255,215,0,0.06);border-top:1px solid rgba(255,215,0,0.1);
+  padding:12px 0;overflow:hidden;
+}
+.ticker-inner{
+  display:flex;gap:48px;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+.ticker-item{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:rgba(255,255,255,0.4);font-weight:600;
+}
+.ticker-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0.5;}
+
+/* FEATURES SECTION */
+.features-section{
+  background:var(--navy2);padding:100px 48px;
+}
+.section-header{
+  text-align:center;margin-bottom:64px;
+}
+.section-eyebrow{
+  font-size:12px;font-weight:800;color:var(--gold);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Tajawal',sans-serif;font-size:clamp(28px,4vw,44px);
+  font-weight:900;color:#fff;margin-bottom:16px;
+}
+.section-sub{font-size:15px;color:rgba(255,255,255,0.45);max-width:500px;margin:0 auto;}
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;max-width:1200px;margin:0 auto;
+}
+.feature-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-xl);padding:32px;
+  transition:var(--transition);cursor:pointer;
+}
+.feature-card:hover{
+  background:rgba(255,215,0,0.04);
+  border-color:rgba(255,215,0,0.2);
+  transform:translateY(-4px);
+}
+.feature-icon{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:20px;
+  box-shadow:0 4px 16px rgba(255,215,0,0.3);
+}
+.feature-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;}
+.feature-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;}
+
+/* ROLE SELECTION */
+.roles-section{
+  background:var(--navy);padding:100px 48px;text-align:center;
+}
+.roles-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:24px;max-width:800px;margin:0 auto;
+}
+.role-card{
+  background:rgba(255,255,255,0.03);
+  border:2px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius-xl);padding:48px 36px;
+  cursor:pointer;transition:var(--transition);
+  position:relative;overflow:hidden;
+}
+.role-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,215,0,0.08) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.role-card:hover{border-color:rgba(255,215,0,0.5);transform:translateY(-6px);}
+.role-card:hover::before{opacity:1;}
+.role-emoji{font-size:56px;margin-bottom:20px;display:block;animation:float 3s ease-in-out infinite;}
+.role-title{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:#fff;margin-bottom:10px;}
+.role-desc{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7;}
+.role-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:20px;padding:10px 22px;border-radius:100px;
+  background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.2);
+  color:var(--gold);font-size:13px;font-weight:700;
+  transition:var(--transition);
+}
+.role-card:hover .role-cta{background:var(--gold);color:var(--navy);}
+
+/* ============================================================
+   AUTH MODALS
+   ============================================================ */
+.auth-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px;
+}
+.auth-tab{
+  padding:11px;border-radius:11px;border:1.5px solid var(--s-border);
+  background:transparent;cursor:pointer;font-size:13px;
+  font-family:'Cairo',sans-serif;font-weight:700;color:var(--s-text2);
+  transition:var(--transition);
+}
+.auth-tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.auth-tab:not(.active):hover{border-color:var(--gold-dim);color:var(--navy);}
+
+/* ============================================================
+   MAIN NAVBAR (inside dashboards)
+   ============================================================ */
+.main-nav{
+  background:var(--navy);
+  border-bottom:1px solid rgba(255,215,0,0.08);
+  padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;position:sticky;top:0;z-index:200;
+}
+.nav-user{display:flex;align-items:center;gap:10px;}
+.nav-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:var(--navy);flex-shrink:0;
+}
+.nav-user-name{font-size:13px;font-weight:700;color:#fff;}
+.nav-user-role{font-size:11px;color:rgba(255,255,255,0.35);}
+.btn-logout-nav{
+  padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);
+  background:transparent;font-family:'Cairo',sans-serif;font-size:12px;
+  font-weight:700;color:rgba(255,255,255,0.5);cursor:pointer;transition:var(--transition);
+}
+.btn-logout-nav:hover{border-color:var(--red);color:var(--red);}
+
+/* ============================================================
+   STUDENT DASHBOARD
+   ============================================================ */
+#screen-student{background:var(--s-bg);}
+.student-body{flex:1;padding:32px;max-width:1400px;margin:0 auto;width:100%;}
+
+/* AI Match Banner */
+.ai-banner{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);
+  border:1px solid rgba(255,215,0,0.15);
+  border-radius:var(--radius-xl);padding:28px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;margin-bottom:28px;position:relative;overflow:hidden;
+}
+.ai-banner::before{
+  content:'✨';font-size:120px;position:absolute;
+  right:-20px;top:-20px;opacity:0.06;
+}
+.ai-banner-text .title{
+  font-size:18px;font-weight:800;color:#fff;margin-bottom:4px;
+}
+.ai-banner-text .sub{font-size:13px;color:rgba(255,255,255,0.45);}
+
+/* Student Sub Tabs */
+.student-tabs{display:flex;gap:4px;margin-bottom:28px;}
+.s-tab{
+  padding:10px 20px;border-radius:11px;border:none;
+  background:transparent;font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;color:var(--s-text3);
+  cursor:pointer;transition:var(--transition);
+}
+.s-tab.active{background:var(--navy);color:#fff;box-shadow:var(--shadow-s);}
+.s-tab:not(.active):hover{color:var(--s-text);background:var(--s-bg2);}
+
+/* Search Bar — Student */
+.search-container{
+  background:#fff;border-radius:var(--radius-lg);
+  padding:24px;margin-bottom:28px;
+  border:1px solid var(--s-border);box-shadow:var(--shadow-s);
+}
+.search-main-row{display:flex;gap:12px;margin-bottom:16px;}
+.search-field{
+  flex:1;display:flex;align-items:center;gap:10px;
+  background:var(--s-bg);border:1.5px solid var(--s-border);
+  border-radius:12px;padding:0 16px;transition:var(--transition);
+}
+.search-field:focus-within{border-color:var(--navy);background:#fff;}
+.search-field input{
+  flex:1;background:transparent;border:none;outline:none;
+  font-family:'Cairo',sans-serif;font-size:14px;color:var(--s-text);
+  padding:13px 0;direction:rtl;
+}
+.search-field input::placeholder{color:var(--s-text3);}
+.search-icon-wrap{color:var(--s-text3);font-size:16px;}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.filter-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:100px;
+  border:1.5px solid var(--s-border);background:transparent;
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
+  color:var(--s-text2);cursor:pointer;transition:var(--transition);
+}
+.filter-pill.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.filter-pill:not(.on):hover{border-color:var(--navy-light);color:var(--navy);}
+.price-wrap{display:flex;align-items:center;gap:10px;margin-right:auto;}
+.price-label{font-size:12px;font-weight:700;color:var(--s-text2);}
+input[type=range]{
+  appearance:none;-webkit-appearance:none;
+  width:110px;height:4px;border-radius:2px;outline:none;
+  background:linear-gradient(to right,var(--navy) 0%,var(--navy) var(--val,60%),var(--s-border) var(--val,60%));
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;
+  border-radius:50%;background:var(--navy);cursor:pointer;
+  box-shadow:0 2px 8px rgba(15,23,41,0.3);
+}
+
+/* Props Grid */
+.props-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:24px;
+}
+.prop-card{
+  background:#fff;border-radius:var(--radius-lg);
+  border:1px solid var(--s-border);overflow:hidden;
+  transition:var(--transition);cursor:pointer;
+  animation:fadeUp 0.5s ease both;
+}
+.prop-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m);border-color:rgba(15,23,41,0.15);}
+.prop-img-wrap{position:relative;height:210px;overflow:hidden;}
+.prop-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease;}
+.prop-card:hover .prop-img-wrap img{transform:scale(1.05);}
+.prop-img-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,var(--s-bg) 0%,var(--s-bg2) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:48px;
+}
+.prop-img-top{
+  position:absolute;top:12px;right:12px;left:12px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.prop-period-badge{
+  background:rgba(10,15,30,0.75);backdrop-filter:blur(8px);
+  color:#fff;font-size:11px;font-weight:700;
+  padding:5px 12px;border-radius:100px;
+}
+.prop-featured-badge{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:var(--navy);font-size:10px;font-weight:800;
+  padding:5px 10px;border-radius:100px;
+}
+.prop-save-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,0.9);border:none;
+  font-size:16px;cursor:pointer;transition:var(--transition);
+  display:flex;align-items:center;justify-content:center;
+}
+.prop-save-btn:hover{transform:scale(1.15);}
+.prop-body{padding:18px;}
+.prop-title{font-size:16px;font-weight:800;color:var(--s-text);margin-bottom:5px;}
+.prop-loc{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--s-text3);margin-bottom:12px;}
+.prop-price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.prop-price{font-size:22px;font-weight:900;color:var(--navy);}
+.prop-price-period{font-size:12px;color:var(--s-text3);font-weight:400;}
+.stars{display:flex;gap:1px;}
+.star-icon{font-size:13px;color:#e2e8f0;}
+.star-icon.on{color:#fbbf24;}
+.star-icon.half{color:#fbbf24;opacity:0.6;}
+.prop-rating-count{font-size:11px;color:var(--s-text3);margin-right:4px;}
+.prop-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.prop-tag{
+  padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;
+  background:var(--s-bg);color:var(--s-text2);border:1px solid var(--s-border);
+}
+.prop-footer{
+  padding:14px 18px;border-top:1px solid var(--s-border);
+  display:flex;gap:10px;
+}
+.btn-book-prop{
+  flex:1;padding:10px;border-radius:11px;border:none;
+  background:var(--navy);color:#fff;font-size:13px;font-weight:800;
+  font-family:'Cairo',sans-serif;cursor:pointer;transition:var(--transition);
+}
+.btn-book-prop:hover{background:var(--navy2);transform:translateY(-1px);}
+.btn-detail-prop{
+  padding:10px 14px;border-radius:11px;
+  border:1.5px solid var(--s-border);background:transparent;
+  font-size:13px;cursor:pointer;transition:var(--transition);
+}
+.btn-detail-prop:hover{border-color:var(--navy);background:var(--s-bg);}
+
+/* Checkout Flow Modal */
+.checkout-steps{
+  display:flex;gap:0;margin-bottom:28px;
+}
+.checkout-step{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.checkout-step-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--s-bg2);border:2px solid var(--s-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:var(--s-text2);
+  transition:var(--transition);
+}
+.checkout-step.done .checkout-step-num{background:var(--green);border-color:var(--green);color:#fff;}
+.checkout-step.active .checkout-step-num{background:var(--navy);border-color:var(--navy);color:#fff;}
+.checkout-step-label{font-size:11px;color:var(--s-text3);font-weight:600;}
+.checkout-step.active .checkout-step-label{color:var(--navy);font-weight:800;}
+.checkout-connector{
+  height:2px;flex:1;background:var(--s-border);margin-top:15px;
+}
+.checkout-connector.done{background:var(--green);}
+
+/* Payment Options */
+.payment-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.payment-option{
+  padding:16px;border-radius:var(--radius);border:2px solid var(--s-border);
+  cursor:pointer;transition:var(--transition);text-align:center;
+}
+.payment-option.selected{border-color:var(--navy);background:rgba(15,23,41,0.04);}
+.payment-option:hover:not(.selected){border-color:var(--navy-light);}
+.payment-option-icon{font-size:24px;margin-bottom:6px;}
+.payment-option-name{font-size:12px;font-weight:700;color:var(--s-text);}
+.payment-option-avail{font-size:10px;color:var(--s-text3);}
+
+/* Contract */
+.contract-box{
+  background:var(--s-bg);border-radius:var(--radius);
+  padding:20px;border:1px solid var(--s-border);
+  font-size:13px;color:var(--s-text2);line-height:1.9;
+  max-height:200px;overflow-y:auto;margin-bottom:16px;
+}
+.contract-sign-row{
+  display:flex;align-items:center;gap:10px;
+  padding:14px;background:var(--s-bg);border-radius:var(--radius);
+  border:1px solid var(--s-border);
+}
+
+/* QR Success */
+.success-qr{
+  text-align:center;padding:20px 0;
+}
+.qr-code{
+  width:140px;height:140px;margin:0 auto 16px;
+  background:var(--navy);border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;font-size:80px;
+}
+.qr-grid{
+  position:absolute;inset:12px;
+  display:grid;grid-template-columns:repeat(7,1fr);gap:3px;
+}
+.qr-cell{
+  border-radius:2px;
+  background:var(--gold);
+  opacity:0;
+}
+
+/* Bookings list */
+.booking-row{
+  display:flex;align-items:center;gap:14px;
+  padding:16px;border-radius:var(--radius-lg);
+  border:1px solid var(--s-border);margin-bottom:12px;
+  transition:var(--transition);background:#fff;
+}
+.booking-row:hover{border-color:var(--navy-light);box-shadow:var(--shadow-s);}
+.booking-thumb{
+  width:60px;height:60px;border-radius:12px;
+  background:var(--s-bg2);overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.booking-thumb img{width:100%;height:100%;object-fit:cover;}
+.booking-info{flex:1;}
+.booking-title{font-size:14px;font-weight:800;color:var(--s-text);}
+.booking-meta{font-size:12px;color:var(--s-text3);margin-top:3px;}
+
+/* Saved / Roommate */
+.empty-box{
+  text-align:center;padding:48px 24px;
+  background:#fff;border-radius:var(--radius-xl);
+  border:1px solid var(--s-border);
+}
+.empty-box-icon{font-size:48px;margin-bottom:12px;}
+.empty-box-text{font-size:14px;color:var(--s-text3);font-weight:600;}
+
+/* AI Modal */
+.ai-q-step{animation:fadeUp 0.4s ease;}
+.ai-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.ai-option{
+  padding:14px;border-radius:var(--radius);border:2px solid var(--s-border);
+  cursor:pointer;transition:var(--transition);text-align:center;
+  font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:var(--s-text);
+}
+.ai-option:hover,.ai-option.sel{border-color:var(--navy);background:rgba(15,23,41,0.04);}
+.ai-option.sel{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ai-progress{
+  height:4px;background:var(--s-border);border-radius:2px;margin-bottom:20px;overflow:hidden;
+}
+.ai-progress-bar{height:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));transition:width 0.5s ease;border-radius:2px;}
+
+/* ============================================================
+   OWNER DASHBOARD
+   ============================================================ */
+#screen-owner{background:var(--navy);}
+.owner-body{flex:1;padding:32px;max-width:1400px;margin:0 auto;width:100%;}
+
+/* Stats */
+.owner-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;
+}
+.owner-stat-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-lg);padding:24px;
+  transition:var(--transition);
+}
+.owner-stat-card:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,215,0,0.15);}
+.owner-stat-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  margin-bottom:14px;
+}
+.owner-stat-icon.g{background:rgba(255,215,0,0.12);}
+.owner-stat-icon.gr{background:rgba(34,197,94,0.12);}
+.owner-stat-icon.b{background:rgba(59,130,246,0.12);}
+.owner-stat-icon.o{background:rgba(249,115,22,0.12);}
+.owner-stat-num{font-family:'Tajawal',sans-serif;font-size:30px;font-weight:900;color:#fff;}
+.owner-stat-label{font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;}
+.owner-stat-trend{font-size:11px;margin-top:6px;}
+.owner-stat-trend.up{color:var(--green);}
+.owner-stat-trend.down{color:var(--red);}
+
+/* Analytics mini */
+.analytics-bar{
+  display:flex;gap:16px;margin-bottom:28px;
+}
+.analytics-card{
+  flex:1;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-lg);padding:24px;
+}
+.analytics-title{font-size:13px;font-weight:700;color:rgba(255,255,255,0.5);margin-bottom:16px;}
+.analytics-chart{
+  display:flex;align-items:flex-end;gap:6px;height:60px;
+}
+.analytics-bar-item{
+  flex:1;border-radius:3px 3px 0 0;
+  background:rgba(255,215,0,0.15);transition:var(--transition);cursor:pointer;
+  min-height:4px;
+}
+.analytics-bar-item:hover{background:rgba(255,215,0,0.4);}
+.analytics-bar-item.active{background:var(--gold);}
+
+/* Wallet */
+.wallet-card{
+  background:linear-gradient(135deg,var(--gold) 0%,#e6c200 100%);
+  border-radius:var(--radius-xl);padding:28px;margin-bottom:28px;
+  position:relative;overflow:hidden;
+}
+.wallet-card::before{
+  content:'💰';font-size:100px;position:absolute;
+  right:-10px;bottom:-20px;opacity:0.15;
+}
+.wallet-label{font-size:13px;font-weight:700;color:rgba(10,15,30,0.6);margin-bottom:6px;}
+.wallet-amount{font-family:'Tajawal',sans-serif;font-size:40px;font-weight:900;color:var(--navy);}
+.wallet-currency{font-size:16px;font-weight:700;color:rgba(10,15,30,0.6);}
+
+/* Owner sub tabs */
+.owner-tabs{margin-bottom:28px;}
+.owner-tabs .tabs{width:fit-content;}
+
+/* Add prop form — dark */
+.add-prop-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius-xl);padding:32px;margin-bottom:24px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-full{grid-column:1/-1;}
+
+/* My props owner view */
+.owner-prop-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-lg);overflow:hidden;
+  transition:var(--transition);
+}
+.owner-prop-card:hover{border-color:rgba(255,215,0,0.2);background:rgba(255,255,255,0.05);}
+.owner-prop-img{
+  height:160px;position:relative;overflow:hidden;
+  background:var(--navy3);display:flex;align-items:center;justify-content:center;
+  font-size:40px;
+}
+.owner-prop-img img{width:100%;height:100%;object-fit:cover;}
+.owner-prop-status{
+  position:absolute;top:10px;left:10px;
+  padding:4px 12px;border-radius:100px;font-size:11px;font-weight:800;
+}
+.prop-stat-active{background:rgba(34,197,94,0.9);color:#fff;}
+.prop-stat-pending{background:rgba(249,115,22,0.9);color:#fff;}
+.owner-prop-body{padding:16px;}
+.owner-prop-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:4px;}
+.owner-prop-price{font-size:18px;font-weight:900;color:var(--gold);margin-bottom:12px;}
+.owner-prop-actions{display:flex;gap:8px;}
+
+/* Booking request card */
+.booking-req-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-lg);padding:20px;margin-bottom:14px;
+  transition:var(--transition);
+}
+.booking-req-card:hover{border-color:rgba(255,215,0,0.15);}
+.booking-req-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.booking-req-info{flex:1;}
+.booking-req-title{font-size:14px;font-weight:800;color:#fff;}
+.booking-req-meta{font-size:12px;color:rgba(255,255,255,0.4);margin-top:3px;}
+.booking-req-thumb{
+  width:56px;height:56px;border-radius:12px;
+  background:var(--navy3);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.booking-req-thumb img{width:100%;height:100%;object-fit:cover;}
+
+/* Document vault */
+.doc-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px;background:rgba(255,255,255,0.03);
+  border-radius:var(--radius);border:1px solid rgba(255,255,255,0.06);
+  margin-bottom:10px;cursor:pointer;transition:var(--transition);
+}
+.doc-item:hover{border-color:rgba(255,215,0,0.2);background:rgba(255,215,0,0.03);}
+.doc-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(255,215,0,0.1);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.doc-name{font-size:13px;font-weight:700;color:#fff;}
+.doc-meta{font-size:11px;color:rgba(255,255,255,0.35);}
+
+/* Messaging */
+.messages-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;height:500px;}
+.message-list{
+  background:rgba(255,255,255,0.03);border-radius:var(--radius-lg);
+  border:1px solid rgba(255,255,255,0.06);overflow-y:auto;
+}
+.message-item{
+  padding:14px 16px;cursor:pointer;transition:var(--transition);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.message-item:hover,.message-item.active{background:rgba(255,215,0,0.06);}
+.message-item.active{border-right:3px solid var(--gold);}
+.message-name{font-size:13px;font-weight:700;color:#fff;}
+.message-preview{font-size:11px;color:rgba(255,255,255,0.35);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.message-time{font-size:10px;color:rgba(255,255,255,0.25);}
+.chat-area{
+  background:rgba(255,255,255,0.03);border-radius:var(--radius-lg);
+  border:1px solid rgba(255,255,255,0.06);
+  display:flex;flex-direction:column;
+}
+.chat-header{
+  padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;gap:10px;
+}
+.chat-messages{
+  flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;
+}
+.chat-msg{max-width:70%;padding:12px 16px;border-radius:14px;font-size:13px;line-height:1.6;}
+.chat-msg.received{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);align-self:flex-end;}
+.chat-msg.sent{background:var(--gold);color:var(--navy);font-weight:600;align-self:flex-start;}
+.chat-input-row{
+  padding:12px 16px;border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;gap:10px;
+}
+.chat-input{
+  flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px;padding:10px 14px;
+  font-family:'Cairo',sans-serif;font-size:13px;color:#fff;outline:none;direction:rtl;
+}
+.chat-input::placeholder{color:rgba(255,255,255,0.25);}
+
+/* ============================================================
+   PROP DETAIL MODAL
+   ============================================================ */
+#modal-prop-detail .modal-box{max-width:680px;padding:0;overflow:hidden;}
+.detail-hero{height:280px;position:relative;overflow:hidden;}
+.detail-hero img{width:100%;height:100%;object-fit:cover;}
+.detail-hero-placeholder{
+  width:100%;height:100%;background:linear-gradient(135deg,var(--s-bg),var(--s-bg2));
+  display:flex;align-items:center;justify-content:center;font-size:80px;
+}
+.detail-close{
+  position:absolute;top:16px;left:16px;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);
+  border:none;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.detail-body{padding:28px;}
+.detail-title{font-size:22px;font-weight:900;color:var(--s-text);margin-bottom:8px;}
+.detail-meta-row{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
+.detail-meta-item{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--s-text2);}
+.detail-desc{font-size:14px;color:var(--s-text2);line-height:1.9;margin-bottom:20px;}
+.detail-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.detail-price-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:20px;border-top:1px solid var(--s-border);
+}
+.detail-price{font-size:30px;font-weight:900;color:var(--navy);}
+
+/* Referral */
+.referral-card{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);
+  border:1px solid rgba(255,215,0,0.15);
+  border-radius:var(--radius-xl);padding:24px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.referral-code{
+  font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;
+  color:var(--gold);letter-spacing:3px;padding:10px 20px;
+  background:rgba(255,215,0,0.08);border:1px dashed rgba(255,215,0,0.3);
+  border-radius:10px;cursor:pointer;transition:var(--transition);
+}
+.referral-code:hover{background:rgba(255,215,0,0.15);}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:900px){
+  .owner-stats{grid-template-columns:1fr 1fr;}
+  .analytics-bar{flex-direction:column;}
+  .messages-layout{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .hero{padding:100px 24px 60px;}
+  .land-nav{padding:16px 24px;}
+  .hero-stats{gap:24px;}
+  .hero-search{flex-direction:column;gap:0;}
+  .features-section,.roles-section{padding:60px 24px;}
+  .roles-grid{grid-template-columns:1fr;}
+  .student-body,.owner-body{padding:20px;}
+  .form-grid{grid-template-columns:1fr;}
+  .owner-stats{grid-template-columns:1fr 1fr;}
+  .main-nav{padding:0 20px;}
+  .checkout-steps{gap:4px;}
+  .checkout-step-label{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR (desktop only) -->
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ============================================================
+     SCREEN: LANDING
+     ============================================================ -->
+<div id="screen-land" class="screen active">
+
+  <!-- NAV -->
+  <nav class="land-nav" id="land-nav">
+    <div class="nav-brand">
+      <div class="nav-logo">س</div>
+      <div class="nav-wordmark">سكني<span>.</span></div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="scrollToRoles()">ابدأ الآن</button>
+      <button class="nav-link" onclick="scrollToFeatures()">المميزات</button>
+      <button class="btn btn-outline-gold btn-sm" onclick="openOverlay('overlay-auth-student')">دخول الطلاب</button>
+      <button class="btn btn-gold btn-sm" onclick="openOverlay('overlay-auth-owner')">دخول الملاك</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero-section">
+    <!-- Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <!-- Particles -->
+    <div class="hero-particles" id="particles-wrap"></div>
+
+    <div class="hero-eyebrow">🏆 منصة #1 للسكن الطلابي في مصر</div>
+    <h1 class="hero-h1">
+      ابدأ <span class="gold-text">رحلتك الجامعية</span><br>من هنا
+    </h1>
+    <p class="hero-sub">منصة سكني تربط الطلاب بالملاك في جميع المدن الجامعية — حجز آمن، دفع مضمون، سكن مثالي</p>
+
+    <!-- Search -->
+    <div class="hero-search">
+      <span style="font-size:18px;padding:0 8px;">🔍</span>
+      <input type="text" class="hero-search-input" placeholder="ابحث عن مدينتك أو جامعتك..." id="hero-search-input">
+      <div class="hero-search-divider"></div>
+      <select class="hero-search-select" id="hero-search-loc">
+        <option value="">كل المدن</option>
+        <option>شبين الكوم</option><option>منوف</option>
+        <option>أشمون</option><option>الباجور</option>
+        <option>قويسنا</option><option>القاهرة</option>
+        <option>الإسكندرية</option>
+      </select>
+      <div class="hero-search-divider"></div>
+      <button class="btn btn-gold" style="border-radius:14px;margin:4px;" onclick="heroSearch()">ابحث الآن</button>
+    </div>
+
+    <!-- Stats (animated counters) -->
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" data-target="15000" id="cnt-1">0</div><div class="hero-stat-label">طالب وجد سكنه</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-target="800" id="cnt-2">0</div><div class="hero-stat-label">عقار متاح</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-target="22" id="cnt-3">0</div><div class="hero-stat-label">مدينة جامعية</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-target="98" id="cnt-4">0</div><div class="hero-stat-label">%رضا المستخدمين</div></div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="hero-ticker">
+      <div class="ticker-inner" id="ticker-inner"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features-section">
+    <div class="section-header">
+      <div class="section-eyebrow">WHY SAKANY</div>
+      <div class="section-title">كل اللي محتاجه في مكان واحد</div>
+      <div class="section-sub">من البحث للدفع للعقد — رحلة متكاملة بدون تعقيدات</div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">AI Match ذكي</div>
+        <div class="feature-desc">جاوب على ٥ أسئلة، الذكاء الاصطناعي يختار لك السكن المثالي بناءً على ميزانيتك وجامعتك واحتياجاتك</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <div class="feature-title">دفع آمن بخطوة واحدة</div>
+        <div class="feature-desc">InstaPay، فودافون كاش، أو بطاقة — كل طرق الدفع متاحة مع تأكيد فوري وعقد رقمي</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">عقود رقمية</div>
+        <div class="feature-desc">عقد إيجار موثق رقمياً بتوقيع الطرفين — حماية قانونية كاملة لك وللمالك</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-title">تقييمات موثوقة</div>
+        <div class="feature-desc">نظام تقييم شفاف مثل Airbnb — آراء حقيقية من طلاب سبق لهم السكن في نفس المكان</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎁</div>
+        <div class="feature-title">برنامج الإحالة</div>
+        <div class="feature-desc">اعرف صاحبك — احصل على ١٠٠ جنيه خصم على أول إيجار لكل صديق تدعوه للمنصة</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">أمان وثقة كاملة</div>
+        <div class="feature-desc">التحقق من هوية الملاك والطلاب، رسائل مشفرة داخل المنصة، ونظام فض النزاعات</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE SELECTION -->
+  <section class="roles-section" id="roles-section">
+    <div class="section-header">
+      <div class="section-eyebrow">GET STARTED</div>
+      <div class="section-title">هتبدأ منين؟</div>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card" onclick="openOverlay('overlay-auth-student')">
+        <span class="role-emoji">🎓</span>
+        <div class="role-title">أنا طالب</div>
+        <div class="role-desc">ابحث عن سكن قريب من جامعتك بأسعار مناسبة مع حجز آمن وسريع</div>
+        <div class="role-cta">ابدأ البحث ←</div>
+      </div>
+      <div class="role-card" onclick="openOverlay('overlay-auth-owner')">
+        <span class="role-emoji" style="animation-delay:0.5s;">🏢</span>
+        <div class="role-title">أنا مالك عقار</div>
+        <div class="role-desc">أضف عقاراتك وأجّرها لآلاف الطلاب — مع dashboard احترافي وإدارة كاملة</div>
+        <div class="role-cta">أضف عقارك ←</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;">
+      <button class="nav-link" style="color:rgba(255,255,255,0.3);font-size:13px;" onclick="guestEnter()">أو تابع كضيف ←</button>
+    </div>
+  </section>
+
+</div><!-- /screen-land -->
+
+<!-- ============================================================
+     SCREEN: STUDENT DASHBOARD
+     ============================================================ -->
+<div id="screen-student" class="screen">
+  <nav class="main-nav">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="nav-user">
+        <div class="nav-avatar" id="s-avatar">ط</div>
+        <div>
+          <div class="nav-user-name" id="s-name">طالب</div>
+          <div class="nav-user-role" id="s-uni">جامعة المنوفية</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-brand" onclick="showScreen('screen-land')">
+      <div class="nav-logo">س</div>
+      <div class="nav-wordmark">سكني<span>.</span></div>
+    </div>
+    <button class="btn-logout-nav" onclick="logout()">خروج →</button>
+  </nav>
+
+  <div class="student-body">
+    <!-- AI Banner -->
+    <div class="ai-banner" style="animation:fadeUp 0.5s ease;">
+      <div class="ai-banner-text">
+        <div class="title">✨ جرب AI Match — سكنك المثالي في ٣٠ ثانية</div>
+        <div class="sub">جاوب على ٥ أسئلة بسيطة والذكاء الاصطناعي يختار لك</div>
+      </div>
+      <button class="btn btn-gold" onclick="openOverlay('overlay-ai')">ابدأ الآن →</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="student-tabs">
+      <button class="s-tab active" onclick="switchSTab('st-search',this)">🔍 البحث</button>
+      <button class="s-tab" onclick="switchSTab('st-saved',this)">❤️ المحفوظة</button>
+      <button class="s-tab" onclick="switchSTab('st-bookings',this)">📋 حجوزاتي</button>
+      <button class="s-tab" onclick="switchSTab('st-payments',this)">💳 المدفوعات</button>
+      <button class="s-tab" onclick="switchSTab('st-roommate',this)">🤝 رومميت</button>
+      <button class="s-tab" onclick="switchSTab('st-report',this)">🚩 شكوى</button>
+    </div>
+
+    <!-- TAB: SEARCH -->
+    <div id="st-search" class="s-tab-content">
+      <div class="search-container" style="animation:fadeUp 0.4s ease;">
+        <div class="search-main-row">
+          <div class="search-field">
+            <div class="search-icon-wrap">🔍</div>
+            <input type="text" placeholder="ابحث بالاسم أو الموقع..." id="s-search-inp" oninput="filterProps()">
+          </div>
+          <select class="field-select" style="width:auto;padding:13px 36px 13px 16px;" id="f-loc" onchange="filterProps()">
+            <option value="">كل المواقع</option>
+            <option>شبين الكوم</option><option>منوف</option>
+            <option>أشمون</option><option>الباجور</option><option>قويسنا</option>
+          </select>
+          <select class="field-select" style="width:auto;padding:13px 36px 13px 16px;" id="f-period" onchange="filterProps()">
+            <option value="">كل المدد</option>
+            <option value="شهري">شهري</option>
+            <option value="فصلي">فصلي</option>
+            <option value="سنوي">سنوي</option>
+          </select>
+        </div>
+        <div class="filter-row">
+          <span style="font-size:12px;font-weight:700;color:var(--s-text2);">الخدمات:</span>
+          <button class="filter-pill" onclick="toggleFPill(this,'wifi')" data-tag="wifi">📶 واي فاي</button>
+          <button class="filter-pill" onclick="toggleFPill(this,'مفروش')" data-tag="مفروش">🛋 مفروش</button>
+          <button class="filter-pill" onclick="toggleFPill(this,'أمن')" data-tag="أمن">🔒 أمن</button>
+          <button class="filter-pill" onclick="toggleFPill(this,'كهرباء')" data-tag="كهرباء">⚡ كهرباء</button>
+          <button class="filter-pill" onclick="toggleFPill(this,'ماء')" data-tag="ماء">💧 ماء</button>
+          <div class="price-wrap">
+            <span class="price-label">السعر: حتى <strong id="price-disp">3000</strong> جم</span>
+            <input type="range" min="500" max="6000" value="3000" id="f-price"
+              oninput="document.getElementById('price-disp').textContent=this.value;this.style.setProperty('--val',(this.value-500)/(6000-500)*100+'%');filterProps()">
+          </div>
+        </div>
+      </div>
+      <div class="props-grid" id="props-grid"></div>
+    </div>
+
+    <!-- TAB: SAVED -->
+    <div id="st-saved" class="s-tab-content" style="display:none;">
+      <div id="saved-list">
+        <div class="empty-box"><div class="empty-box-icon">❤️</div><div class="empty-box-text">لا توجد عقارات محفوظة بعد.<br>اضغط القلب على أي عقار لحفظه!</div></div>
+      </div>
+    </div>
+
+    <!-- TAB: BOOKINGS -->
+    <div id="st-bookings" class="s-tab-content" style="display:none;">
+      <div id="s-bookings-list">
+        <div class="empty-box"><div class="empty-box-icon">📋</div><div class="empty-box-text">لا توجد حجوزات بعد.</div></div>
+      </div>
+    </div>
+
+    <!-- TAB: PAYMENTS -->
+    <div id="st-payments" class="s-tab-content" style="display:none;">
+      <div class="card" style="padding:28px;margin-bottom:20px;">
+        <div style="font-size:17px;font-weight:800;color:var(--s-text);margin-bottom:20px;">💳 سجل المدفوعات</div>
+        <div id="payments-list">
+          <div class="empty-box"><div class="empty-box-icon">💳</div><div class="empty-box-text">لا توجد مدفوعات بعد.</div></div>
+        </div>
+      </div>
+      <!-- Referral -->
+      <div class="referral-card">
+        <div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:4px;">🎁 كود الإحالة الخاص بك</div>
+          <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;">اعرف صاحبك، خصم ١٠٠ جنيه لكل منكم!</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);">شارك الكود ده مع أصحابك</div>
+        </div>
+        <div>
+          <div class="referral-code" id="ref-code" onclick="copyRef()">SAKANY-???</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.3);text-align:center;margin-top:6px;">اضغط للنسخ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ROOMMATE -->
+    <div id="st-roommate" class="s-tab-content" style="display:none;">
+      <div class="card" style="padding:28px;">
+        <div style="font-size:17px;font-weight:800;color:var(--s-text);margin-bottom:8px;">🤝 Roommate Matching</div>
+        <div style="font-size:13px;color:var(--s-text3);margin-bottom:24px;">ابحث عن شريك سكن مناسب بنفس ميزانيتك واهتماماتك</div>
+        <div class="ai-options" style="margin-bottom:20px;">
+          <div class="ai-option sel" style="font-size:20px;">😴 منظم</div>
+          <div class="ai-option">🎮 ألعاب</div>
+          <div class="ai-option">📚 دراسة</div>
+          <div class="ai-option">🎵 موسيقى</div>
+        </div>
+        <button class="btn btn-navy btn-full" onclick="showToast('🔍 جاري البحث عن شريك سكن...','info')">ابحث عن رومميت</button>
+      </div>
+    </div>
+
+    <!-- TAB: REPORT -->
+    <div id="st-report" class="s-tab-content" style="display:none;">
+      <div class="card" style="padding:28px;">
+        <div style="font-size:17px;font-weight:800;color:var(--s-text);margin-bottom:6px;">🚩 الإبلاغ عن مشكلة</div>
+        <div style="font-size:13px;color:var(--s-text3);margin-bottom:20px;">شكواك ستصل للمسؤول مباشرة، لن يراها المالك</div>
+        <div class="field" style="margin-bottom:14px;">
+          <label class="field-label">العقار المعني</label>
+          <select class="field-select" id="report-prop"></select>
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label class="field-label">تصنيف الشكوى</label>
+          <select class="field-select">
+            <option>مشكلة في العقار</option>
+            <option>تصرف غير لائق من المالك</option>
+            <option>معلومات مضللة</option>
+            <option>مشكلة في الدفع</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label class="field-label">التفاصيل</label>
+          <textarea class="field-textarea" placeholder="اشرح المشكلة بالتفصيل..." rows="5" id="report-txt"></textarea>
+        </div>
+        <button class="btn btn-navy btn-full" onclick="submitReport()">إرسال الشكوى</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: OWNER DASHBOARD
+     ============================================================ -->
+<div id="screen-owner" class="screen">
+  <nav class="main-nav">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="nav-user">
+        <div class="nav-avatar" id="o-avatar">م</div>
+        <div>
+          <div class="nav-user-name" id="o-name">مالك</div>
+          <div class="nav-user-role">مالك عقار • لوحة التحكم</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-brand" onclick="showScreen('screen-land')">
+      <div class="nav-logo">س</div>
+      <div class="nav-wordmark">سكني<span>.</span></div>
+    </div>
+    <button class="btn-logout-nav" onclick="logout()">خروج →</button>
+  </nav>
+
+  <div class="owner-body">
+    <!-- Stats -->
+    <div class="owner-stats" id="owner-stats-grid" style="animation:fadeUp 0.4s ease;">
+      <div class="owner-stat-card">
+        <div class="owner-stat-icon g">🏢</div>
+        <div class="owner-stat-num" id="o-stat-total">0</div>
+        <div class="owner-stat-label">إجمالي العقارات</div>
+        <div class="owner-stat-trend up">↑ +2 هذا الشهر</div>
+      </div>
+      <div class="owner-stat-card">
+        <div class="owner-stat-icon gr">✅</div>
+        <div class="owner-stat-num" id="o-stat-active">0</div>
+        <div class="owner-stat-label">مؤجرة حالياً</div>
+        <div class="owner-stat-trend up">نسبة إشغال 78%</div>
+      </div>
+      <div class="owner-stat-card">
+        <div class="owner-stat-icon b">📨</div>
+        <div class="owner-stat-num" id="o-stat-req">0</div>
+        <div class="owner-stat-label">طلبات حجز جديدة</div>
+        <div class="owner-stat-trend up">↑ +3 اليوم</div>
+      </div>
+      <div class="owner-stat-card">
+        <div class="owner-stat-icon o">💰</div>
+        <div class="owner-stat-num" id="o-stat-rev">0</div>
+        <div class="owner-stat-label">إيراد هذا الشهر (جم)</div>
+        <div class="owner-stat-trend up">↑ +12% عن الشهر الماضي</div>
+      </div>
+    </div>
+
+    <!-- Wallet + Analytics -->
+    <div style="display:grid;grid-template-columns:320px 1fr;gap:20px;margin-bottom:28px;">
+      <div class="wallet-card" style="animation:fadeUp 0.5s 0.1s ease both;">
+        <div class="wallet-label">رصيد المحفظة الداخلية</div>
+        <div class="wallet-amount"><span class="wallet-currency">جم </span><span id="wallet-amount">0</span></div>
+        <div style="display:flex;gap:10px;margin-top:20px;">
+          <button class="btn btn-navy btn-sm" onclick="showToast('💳 سحب الأموال — قريباً','info')">سحب</button>
+          <button class="btn btn-outline-gold btn-sm" onclick="showToast('📊 تقرير مفصل','info')">التقرير</button>
+        </div>
+      </div>
+      <div class="analytics-card" style="animation:fadeUp 0.5s 0.2s ease both;">
+        <div class="analytics-title">📈 نشاط الحجوزات — آخر ٨ أسابيع</div>
+        <div class="analytics-chart" id="analytics-chart"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;">
+          <span style="font-size:11px;color:rgba(255,255,255,0.25);">أغسطس</span>
+          <span style="font-size:11px;color:rgba(255,255,255,0.25);">الأسبوع الحالي</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Tabs -->
+    <div class="owner-tabs" style="animation:fadeUp 0.5s 0.2s ease both;">
+      <div class="tabs" style="width:fit-content;">
+        <button class="tab active" onclick="switchOTab('ot-props',this)">🏢 عقاراتي</button>
+        <button class="tab" onclick="switchOTab('ot-requests',this)">📨 الطلبات</button>
+        <button class="tab" onclick="switchOTab('ot-messages',this)">💬 الرسائل</button>
+        <button class="tab" onclick="switchOTab('ot-docs',this)">📁 الوثائق</button>
+      </div>
+    </div>
+
+    <!-- OT: Properties -->
+    <div id="ot-props" class="o-tab-content" style="animation:fadeUp 0.4s ease;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div style="font-size:17px;font-weight:800;color:#fff;">عقاراتي</div>
+        <button class="btn btn-gold" onclick="toggleAddForm()">+ إضافة عقار</button>
+      </div>
+
+      <!-- Add Form -->
+      <div id="add-form" style="display:none;">
+        <div class="add-prop-card" style="animation:scaleIn 0.35s ease;">
+          <div style="font-size:16px;font-weight:800;color:#fff;margin-bottom:24px;">🏠 إضافة عقار جديد</div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" style="color:rgba(255,255,255,0.5);">عنوان العقار *</label>
+              <input type="text" class="field-input dark" id="n-title" placeholder="شقة قرب جامعة المنوفية">
+            </div>
+            <div class="field">
+              <label class="field-label" style="color:rgba(255,255,255,0.5);">السعر (جنيه) *</label>
+              <input type="number" class="field-input dark" id="n-price" placeholder="1800">
+            </div>
+            <div class="field">
+              <label class="field-label" style="color:rgba(255,255,255,0.5);">الموقع *</label>
+              <select class="field-select dark" id="n-loc" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.1);color:#fff;">
+                <option value="">اختر المركز</option>
+                <option>شبين الكوم</option><option>منوف</option>
+                <option>أشمون</option><option>الباجور</option>
+                <option>قويسنا</option><option>تلا</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" style="color:rgba(255,255,255,0.5);">مدة الإيجار</label>
+              <select class="field-select dark" id="n-period" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.1);color:#fff;">
+                <option value="شهري">شهري</option>
+                <option value="فصلي">فصلي</option>
+                <option value="سنوي">سنوي</option>
+              </select>
+            </div>
+            <div class="field form-full">
+              <label class="field-label" style="color:rgba(255,255,255,0.5);">وصف العقار</label>
+              <textarea class="field-textarea dark" id="n-desc" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.1);color:#fff;" placeholder="وصف العقار ومميزاته..."></textarea>
+            </div>
+            <div class="field form-full">
+              <label class="field-label" style="color:rgba(255,255,255,0.5);">الخدمات المتاحة</label>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;" id="n-services">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:rgba(255,255,255,0.7);font-size:13px;font-weight:700;">
+                  <input type="checkbox" value="wifi" style="accent-color:var(--gold);cursor:pointer;"> 📶 واي فاي
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:rgba(255,255,255,0.7);font-size:13px;font-weight:700;">
+                  <input type="checkbox" value="كهرباء" style="accent-color:var(--gold);cursor:pointer;"> ⚡ كهرباء
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:rgba(255,255,255,0.7);font-size:13px;font-weight:700;">
+                  <input type="checkbox" value="ماء" style="accent-color:var(--gold);cursor:pointer;"> 💧 ماء
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:rgba(255,255,255,0.7);font-size:13px;font-weight:700;">
+                  <input type="checkbox" value="مفروش" style="accent-color:var(--gold);cursor:pointer;"> 🛋 مفروش
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:rgba(255,255,255,0.7);font-size:13px;font-weight:700;">
+                  <input type="checkbox" value="أمن" style="accent-color:var(--gold);cursor:pointer;"> 🔒 أمن
+                </label>
+              </div>
+            </div>
+            <div class="field form-full">
+              <label class="field-label" style="color:rgba(255,255,255,0.5);">صورة العقار (رابط URL)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="url" class="field-input dark" id="n-img-url" placeholder="https://images.unsplash.com/...">
+                <button class="btn btn-navy" onclick="previewNewImg()" style="white-space:nowrap;flex-shrink:0;">معاينة</button>
+              </div>
+              <img id="n-img-preview" src="" alt="" style="display:none;width:100%;height:140px;object-fit:cover;border-radius:12px;margin-top:10px;">
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:20px;">
+            <button class="btn btn-navy" onclick="toggleAddForm()">إلغاء</button>
+            <button class="btn btn-gold" onclick="saveNewProp()">حفظ العقار ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="props-grid" id="o-props-grid"></div>
+    </div>
+
+    <!-- OT: Requests -->
+    <div id="ot-requests" class="o-tab-content" style="display:none;">
+      <div id="o-requests-list">
+        <div class="empty-box" style="background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.06);">
+          <div class="empty-box-icon">📬</div>
+          <div class="empty-box-text" style="color:rgba(255,255,255,0.3);">لا توجد طلبات حجز بعد.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OT: Messages -->
+    <div id="ot-messages" class="o-tab-content" style="display:none;">
+      <div class="messages-layout">
+        <div class="message-list" id="msg-list"></div>
+        <div class="chat-area">
+          <div class="chat-header">
+            <div class="nav-avatar" id="chat-avatar">؟</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#fff;" id="chat-name">اختر محادثة</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.35);" id="chat-prop">—</div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chat-msgs">
+            <div style="text-align:center;color:rgba(255,255,255,0.2);font-size:13px;padding:40px;">اختر محادثة من اليمين</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" placeholder="اكتب رسالتك..." id="chat-inp" onkeydown="if(event.key==='Enter')sendMsg()">
+            <button class="btn btn-gold btn-sm" onclick="sendMsg()">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OT: Documents -->
+    <div id="ot-docs" class="o-tab-content" style="display:none;">
+      <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:20px;">📁 خزنة الوثائق</div>
+      <div id="docs-list">
+        <div class="doc-item">
+          <div class="doc-icon">📋</div>
+          <div><div class="doc-name">نموذج عقد الإيجار القياسي</div><div class="doc-meta">PDF • تحديث 2025</div></div>
+          <button class="btn btn-outline-gold btn-sm" style="margin-right:auto;" onclick="showToast('📄 تحميل العقد...','info')">تحميل</button>
+        </div>
+        <div id="o-docs-dynamic"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODALS: AUTH
+     ============================================================ -->
+<!-- Student Auth -->
+<div class="overlay" id="overlay-auth-student" onclick="closeOvOutside(event,'overlay-auth-student')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeOverlay('overlay-auth-student')">✕</button>
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:36px;margin-bottom:8px;">🎓</div>
+      <div style="font-size:20px;font-weight:900;color:var(--s-text);">دخول الطلاب</div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="s-tab-login" onclick="switchAuthT('s','login')">تسجيل الدخول</button>
+      <button class="auth-tab" id="s-tab-signup" onclick="switchAuthT('s','signup')">حساب جديد</button>
+    </div>
+    <div id="s-login-form">
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label">الجامعة</label>
+        <select class="field-select" id="sl-uni">
+          <option>جامعة المنوفية</option><option>جامعة القاهرة</option>
+          <option>جامعة الإسكندرية</option><option>جامعة أسيوط</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label">البريد الإلكتروني</label>
+        <input type="email" class="field-input" id="sl-email" placeholder="student@gmail.com">
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label class="field-label">كلمة المرور</label>
+        <input type="password" class="field-input" id="sl-pass" placeholder="••••••">
+      </div>
+      <button class="btn btn-navy btn-full btn-lg" onclick="loginStudent()">دخول</button>
+      <div style="text-align:center;margin:14px 0;font-size:12px;color:var(--s-text3);">أو</div>
+      <button class="btn btn-ghost btn-full" style="border:1.5px solid var(--s-border);" onclick="guestEnter()">متابعة كضيف</button>
+    </div>
+    <div id="s-signup-form" style="display:none;">
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label">الاسم الكامل</label>
+        <input type="text" class="field-input" id="ss-name" placeholder="اسمك">
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label">الجامعة</label>
+        <select class="field-select" id="ss-uni">
+          <option>جامعة المنوفية</option><option>جامعة القاهرة</option>
+          <option>جامعة الإسكندرية</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label">البريد الإلكتروني</label>
+        <input type="email" class="field-input" id="ss-email" placeholder="student@gmail.com">
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label class="field-label">كلمة المرور</label>
+        <input type="password" class="field-input" id="ss-pass" placeholder="••••••">
+      </div>
+      <button class="btn btn-navy btn-full btn-lg" onclick="signupStudent()">إنشاء الحساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- Owner Auth -->
+<div class="overlay" id="overlay-auth-owner" onclick="closeOvOutside(event,'overlay-auth-owner')">
+  <div class="modal-box dark-modal">
+    <button class="modal-close dark" onclick="closeOverlay('overlay-auth-owner')">✕</button>
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:36px;margin-bottom:8px;">🏢</div>
+      <div style="font-size:20px;font-weight:900;color:#fff;">دخول الملاك</div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="o-tab-login" onclick="switchAuthT('o','login')">تسجيل الدخول</button>
+      <button class="auth-tab" id="o-tab-signup" onclick="switchAuthT('o','signup')">حساب جديد</button>
+    </div>
+    <div id="o-login-form">
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label" style="color:rgba(255,255,255,0.5);">البريد الإلكتروني</label>
+        <input type="email" class="field-input dark" id="ol-email" placeholder="owner@gmail.com">
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label class="field-label" style="color:rgba(255,255,255,0.5);">كلمة المرور</label>
+        <input type="password" class="field-input dark" id="ol-pass" placeholder="••••••">
+      </div>
+      <button class="btn btn-gold btn-full btn-lg" onclick="loginOwner()">دخول</button>
+    </div>
+    <div id="o-signup-form" style="display:none;">
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label" style="color:rgba(255,255,255,0.5);">الاسم الكامل</label>
+        <input type="text" class="field-input dark" id="os-name" placeholder="اسمك">
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label" style="color:rgba(255,255,255,0.5);">رقم الهاتف</label>
+        <input type="tel" class="field-input dark" id="os-phone" placeholder="01xxxxxxxxx">
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label" style="color:rgba(255,255,255,0.5);">البريد الإلكتروني</label>
+        <input type="email" class="field-input dark" id="os-email" placeholder="owner@gmail.com">
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label class="field-label" style="color:rgba(255,255,255,0.5);">كلمة المرور</label>
+        <input type="password" class="field-input dark" id="os-pass" placeholder="••••••">
+      </div>
+      <button class="btn btn-gold btn-full btn-lg" onclick="signupOwner()">إنشاء الحساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI Match Modal -->
+<div class="overlay" id="overlay-ai" onclick="closeOvOutside(event,'overlay-ai')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeOverlay('overlay-ai')">✕</button>
+    <div style="text-align:center;margin-bottom:6px;">
+      <div style="font-size:32px;margin-bottom:6px;">🤖</div>
+      <div style="font-size:19px;font-weight:900;color:var(--s-text);">AI Match — سكنك المثالي</div>
+      <div style="font-size:13px;color:var(--s-text3);margin-top:4px;">جاوب على ٥ أسئلة بسيطة</div>
+    </div>
+    <div class="ai-progress" style="margin:16px 0;">
+      <div class="ai-progress-bar" id="ai-prog" style="width:20%;"></div>
+    </div>
+    <div id="ai-steps"></div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="overlay" id="overlay-checkout" onclick="closeOvOutside(event,'overlay-checkout')">
+  <div class="modal-box" style="max-width:520px;">
+    <button class="modal-close" onclick="closeOverlay('overlay-checkout')">✕</button>
+    <div style="font-size:19px;font-weight:900;color:var(--s-text);margin-bottom:20px;">🛒 إتمام الحجز</div>
+
+    <!-- Steps indicator -->
+    <div style="display:flex;align-items:center;margin-bottom:24px;" id="checkout-steps-row">
+      <div class="checkout-step active" id="cs-1"><div class="checkout-step-num">١</div><div class="checkout-step-label">التفاصيل</div></div>
+      <div class="checkout-connector" id="cc-1"></div>
+      <div class="checkout-step" id="cs-2"><div class="checkout-step-num">٢</div><div class="checkout-step-label">العقد</div></div>
+      <div class="checkout-connector" id="cc-2"></div>
+      <div class="checkout-step" id="cs-3"><div class="checkout-step-num">٣</div><div class="checkout-step-label">الدفع</div></div>
+      <div class="checkout-connector" id="cc-3"></div>
+      <div class="checkout-step" id="cs-4"><div class="checkout-step-num">٤</div><div class="checkout-step-label">تأكيد</div></div>
+    </div>
+
+    <!-- Step 1: Details -->
+    <div id="co-step-1">
+      <div id="co-prop-summary" style="padding:14px;background:var(--s-bg);border-radius:var(--radius);margin-bottom:16px;"></div>
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label">اسمك الكامل</label>
+        <input type="text" class="field-input" id="co-name" placeholder="اسمك">
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label class="field-label">رقم هاتفك</label>
+        <input type="tel" class="field-input" id="co-phone" placeholder="01xxxxxxxxx">
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label class="field-label">مدة الإيجار المطلوبة</label>
+        <select class="field-select" id="co-period">
+          <option>شهر واحد</option><option>٣ أشهر</option>
+          <option>٦ أشهر</option><option>سنة كاملة</option>
+        </select>
+      </div>
+      <button class="btn btn-navy btn-full" onclick="coNext(1)">التالي — العقد →</button>
+    </div>
+
+    <!-- Step 2: Contract -->
+    <div id="co-step-2" style="display:none;">
+      <div class="contract-box">
+        <div style="font-size:14px;font-weight:800;margin-bottom:8px;">عقد إيجار رقمي</div>
+        <div>هذا العقد يُبرم بين مالك العقار (الطرف الأول) والمستأجر (الطرف الثاني) بموجب القانون المصري. يلتزم الطرف الثاني بسداد الإيجار في الموعد المحدد وعدم إلحاق الضرر بالعقار. يلتزم الطرف الأول بتسليم العقار بالحالة المتفق عليها وتوفير الخدمات المذكورة. مدة العقد تبدأ من تاريخ الحجز وتنتهي بانقضاء المدة المتفق عليها. في حال النزاع يتم اللجوء للمسؤول على المنصة أولاً ثم القضاء المختص.</div>
+      </div>
+      <div class="contract-sign-row" style="margin-bottom:16px;">
+        <input type="checkbox" id="co-agree" style="accent-color:var(--navy);width:18px;height:18px;cursor:pointer;">
+        <label for="co-agree" style="font-size:13px;font-weight:700;color:var(--s-text);cursor:pointer;">أوافق على بنود العقد وأوقع رقمياً</label>
+      </div>
+      <button class="btn btn-navy btn-full" onclick="coNext(2)">التالي — الدفع →</button>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div id="co-step-3" style="display:none;">
+      <div id="co-amount-box" style="text-align:center;padding:16px;background:var(--s-bg);border-radius:var(--radius);margin-bottom:16px;">
+        <div style="font-size:13px;color:var(--s-text3);">المبلغ المطلوب</div>
+        <div style="font-size:32px;font-weight:900;color:var(--navy);" id="co-amount-display">— جم</div>
+      </div>
+      <div class="payment-options">
+        <div class="payment-option selected" onclick="selPayment(this)">
+           <div class="payment-option-icon">Pay Mint</div>
+          <div class="payment-option-name">Pay Mint</div>
+          <div class="payment-option-avail">متاح الآن</div> 
+        </div>
+        <div class="payment-option" onclick="selPayment(this)">
+          <div class="payment-option-icon">📱</div>
+          <div class="payment-option-name">فودافون كاش</div>
+          <div class="payment-option-avail">متاح الآن</div>
+        </div>
+        <div class="payment-option" onclick="selPayment(this)">
+          <div class="payment-option-icon">💳</div>
+          <div class="payment-option-name">بطاقة بنكية</div>
+          <div class="payment-option-avail badge badge-blue">قريباً</div>
+        </div>
+        <div class="payment-option" onclick="selPayment(this)">
+          <div class="payment-option-icon">🏦</div>
+          <div class="payment-option-name">PayPal</div>
+          <div class="payment-option-avail">متاح الآن</div>
+        </div>
+      </div>
+      <div id="instapay-info" style="background:var(--s-bg);border-radius:var(--radius);padding:16px;margin-bottom:16px;">
+        <div style="font-size:12px;color:var(--s-text3);margin-bottom:6px;">رقم InstaPay للتحويل</div>
+        <div style="font-size:22px;font-weight:900;color:var(--navy);letter-spacing:2px;margin-bottom:10px;">01090022847</div>
+        <div class="field">
+          <label class="field-label">ارفع إيصال الدفع</label>
+          <input type="file" id="co-receipt" accept="image/*" style="display:none" onchange="receiptLoaded(this)">
+          <div style="padding:20px;border:2px dashed var(--s-border);border-radius:var(--radius);text-align:center;cursor:pointer;" onclick="document.getElementById('co-receipt').click()" id="receipt-drop">
+            <div style="font-size:24px;margin-bottom:6px;" id="receipt-icon">📷</div>
+            <div style="font-size:13px;color:var(--s-text2);font-weight:700;" id="receipt-text">اضغط لرفع الإيصال</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-gold btn-full" onclick="coNext(3)">تأكيد الدفع →</button>
+    </div>
+
+    <!-- Step 4: Confirm -->
+    <div id="co-step-4" style="display:none;">
+      <div class="success-qr">
+        <div style="font-size:48px;margin-bottom:12px;">✅</div>
+        <div style="font-size:20px;font-weight:900;color:var(--navy);margin-bottom:8px;">تم الحجز بنجاح!</div>
+        <div style="font-size:13px;color:var(--s-text3);margin-bottom:20px;">سيصلك تأكيد من المالك خلال ٢٤ ساعة</div>
+        <div class="qr-code">🎉</div>
+        <div style="font-size:12px;color:var(--s-text3);margin:12px 0;">رقم الحجز: <strong id="booking-id-display">—</strong></div>
+        <button class="btn btn-navy btn-full" onclick="closeOverlay('overlay-checkout');switchSTab('st-bookings',null)">رؤية حجوزاتي</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Prop Detail Modal -->
+<div class="overlay" id="modal-prop-detail" onclick="closeOvOutside(event,'modal-prop-detail')">
+  <div class="modal-box" style="max-width:680px;padding:0;overflow:hidden;max-height:92vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeOverlay('modal-prop-detail')" style="position:sticky;top:16px;z-index:10;">✕</button>
+    <div id="prop-detail-content"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* =========================================================
+   STATE
+   ========================================================= */
+const APP = {
+  user: null,
+  role: null,
+  activeFilters: { chips: new Set() },
+  selectedPropId: null,
+  checkoutPropId: null,
+  savedProps: new Set(),
+  aiStep: 0,
+  aiAnswers: {},
+  checkoutStep: 1,
+  selectedPayment: 'InstaPay',
+  messages: [
+    {id:1, name:'أحمد محمد', prop:'شقة قرب الجامعة', msgs:[
+      {from:'student',text:'السلام عليكم، هل الشقة متاحة من أول سبتمبر؟'},
+      {from:'owner',text:'وعليكم السلام، نعم متاحة. هل تريد معاينتها؟'},
+    ]},
+    {id:2, name:'سارة علي', prop:'استوديو أشمون', msgs:[
+      {from:'student',text:'ما هي المواصفات بالتفصيل؟'},
+    ]},
+  ],
+  activeMsgId: null,
+  properties: [
+    {id:1, title:'شقة قرب جامعة المنوفية', price:1800, period:'شهري', location:'شبين الكوم', rating:4.5, reviews:23, services:['wifi','مفروش','كهرباء'], desc:'شقة مميزة قريبة جداً من حرم جامعة المنوفية، مفروشة بالكامل ومتاحة للطلاب. دور ثالث، ٣ غرف، حمام، مطبخ.', img:'./صور/651791580_122263834766158069_4569496966700785393_n.jpg', featured:true},
+    {id:2, title:'استوديو عصري بأشمون', price:2200, period:'سنوي', location:'أشمون', rating:4.8, reviews:11, services:['wifi','مفروش','كهرباء','ماء'], desc:'استوديو عصري بأشمون قريب من المواصلات والخدمات. مؤثث بالكامل.', img:'./صور/631302292_111111114110405122506660_4937406630436131152_n.jpg', featured:true},
+    {id:3, title:'غرفة مفروشة بمنوف', price:1200, period:'فصلي', location:'منوف', rating:4.0, reviews:7, services:['ماء','أمن','wifi'], desc:'غرفة هادئة ومريحة في منوف بأسعار مناسبة جداً للطلاب.', img:'./صور/656732368_122182095212591333333333956_8103636709196479992_n.jpg'},
+    {id:4, title:'شقة في الباجور', price:3000, period:'شهري', location:'الباجور', rating:4.2, reviews:9, services:['wifi','مفروش','كهرباء','ماء','أمن'], desc:'شقة واسعة بالباجور مناسبة لمجموعة طلاب، قريبة من المواصلات.', img:'./صور/625980243_12555555555555552223618752298692_2553688670666472937_n.jpg'},
+    {id:5, title:'سكن مميز شبين الكوم', price:1500, period:'شهري', location:'شبين الكوم', rating:4.7, reviews:35, services:['wifi','مفروش','أمن'], desc:'سكن طلابي متميز في قلب شبين الكوم، قريب من الجامعة والمواصلات.', img:'./صور/656811821_9679313291374765666666666666666666666_7986286164949572751_n.jpg', featured:true},
+    {id:6, title:'غرفة اقتصادية قويسنا', price:900, period:'شهري', location:'قويسنا', rating:3.8, reviews:5, services:['ماء','كهرباء'], desc:'غرفة اقتصادية في قويسنا مناسبة للطلاب محدودي الدخل.', img:'./صور/644338351_9474077777777777777777774914523451_7160399240874836550_n.jpg'},
+  ],
+  ownerProps: [],
+  bookings: [],
+  bookingRequests: [],
+  payments: [],
+};
+
+const AI_QUESTIONS = [
+  {q:'ما هي ميزانيتك الشهرية؟', options:['أقل من 1000 جم','1000 - 2000 جم','2000 - 3500 جم','أكثر من 3500 جم'], key:'budget'},
+  {q:'أين جامعتك؟', options:['جامعة المنوفية - شبين','فرع منوف','فرع أشمون','فرع الباجور'], key:'uni'},
+  {q:'ما أهم شيء بالنسبالك؟', options:['السعر المنخفض','القرب من الجامعة','الأمان','المفروشات'], key:'priority'},
+  {q:'هتسكن إيه؟', options:['لوحدك','مع صاحب','مع مجموعة (٣+)','مع أسرتي'], key:'type'},
+  {q:'مدة الإقامة المتوقعة؟', options:['شهر أو أقل','فصل دراسي','سنة كاملة','أكثر من سنة'], key:'duration'},
+];
+
+/* =========================================================
+   CURSOR
+   ========================================================= */
+const dot = document.getElementById('cursor-dot');
+const ring= document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  dot.style.left  = e.clientX - 4 + 'px';
+  dot.style.top   = e.clientY - 4 + 'px';
+  ring.style.left = e.clientX - 16 + 'px';
+  ring.style.top  = e.clientY - 16 + 'px';
+});
+
+/* =========================================================
+   PARTICLES
+   ========================================================= */
+(function initParticles() {
+  const wrap = document.getElementById('particles-wrap');
+  if(!wrap) return;
+  for(let i=0;i<30;i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      animation-delay:${Math.random()*4}s;
+      animation-duration:${3+Math.random()*4}s;
+      opacity:${0.1+Math.random()*0.4};
+      width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;
+    `;
+    wrap.appendChild(p);
+  }
+})();
+
+/* =========================================================
+   TICKER
+   ========================================================= */
+(function initTicker() {
+  const items = ['🏠 شقة في شبين الكوم — 1800 جم/شهر','✅ تم حجز 3 وحدات اليوم','🎓 طالب جديد انضم من جامعة المنوفية','⭐ تقييم جديد: "خدمة ممتازة ٥/٥"','📍 عقار جديد في منوف','🔥 عرض خاص: خصم 10% على الحجز السنوي'];
+  const ticker = document.getElementById('ticker-inner');
+  if(!ticker) return;
+  const all = [...items,...items];
+  ticker.innerHTML = all.map(i=>`<div class="ticker-item"><span class="ticker-dot"></span>${i}</div>`).join('');
+})();
+
+/* =========================================================
+   SCROLL NAV
+   ========================================================= */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('land-nav');
+  if(nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* =========================================================
+   COUNTERS
+   ========================================================= */
+function animateCounter(el, target, suffix='') {
+  const dur = 2000, fps = 60, inc = target / (dur/(1000/fps));
+  let cur = 0;
+  const iv = setInterval(() => {
+    cur = Math.min(cur + inc, target);
+    el.textContent = Math.floor(cur).toLocaleString('ar-EG') + suffix;
+    if(cur >= target) clearInterval(iv);
+  }, 1000/fps);
+}
+setTimeout(() => {
+  const c1=document.getElementById('cnt-1'), c2=document.getElementById('cnt-2'),
+        c3=document.getElementById('cnt-3'), c4=document.getElementById('cnt-4');
+  if(c1) animateCounter(c1,15000);
+  if(c2) animateCounter(c2,800,'+');
+  if(c3) animateCounter(c3,22);
+  if(c4) animateCounter(c4,98,'%');
+}, 600);
+
+/* =========================================================
+   ANALYTICS CHART
+   ========================================================= */
+function initAnalyticsChart() {
+  const chart = document.getElementById('analytics-chart');
+  if(!chart) return;
+  const vals = [30,45,60,40,70,55,85,65];
+  const max = Math.max(...vals);
+  chart.innerHTML = vals.map((v,i) => `
+    <div class="analytics-bar-item ${i===vals.length-1?'active':''}"
+      style="height:${(v/max)*100}%;animation:fadeUp 0.3s ${i*0.07}s ease both;"
+      onclick="showToast('الأسبوع ${i+1}: ${v} حجزاً','info')"></div>
+  `).join('');
+}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function scrollToFeatures() {
+  document.getElementById('features-section')?.scrollIntoView({behavior:'smooth'});
+}
+function scrollToRoles() {
+  document.getElementById('roles-section')?.scrollIntoView({behavior:'smooth'});
+}
+
+/* =========================================================
+   OVERLAYS
+   ========================================================= */
+function openOverlay(id) { document.getElementById(id).classList.add('open'); }
+function closeOverlay(id) { document.getElementById(id).classList.remove('open'); }
+function closeOvOutside(e,id) { if(e.target===document.getElementById(id)) closeOverlay(id); }
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+function switchAuthT(role, tab) {
+  if(role==='s') {
+    document.getElementById('s-login-form').style.display  = tab==='login'  ? '' : 'none';
+    document.getElementById('s-signup-form').style.display = tab==='signup' ? '' : 'none';
+    document.getElementById('s-tab-login').classList.toggle('active',tab==='login');
+    document.getElementById('s-tab-signup').classList.toggle('active',tab==='signup');
+  } else {
+    document.getElementById('o-login-form').style.display  = tab==='login'  ? '' : 'none';
+    document.getElementById('o-signup-form').style.display = tab==='signup' ? '' : 'none';
+    document.getElementById('o-tab-login').classList.toggle('active',tab==='login');
+    document.getElementById('o-tab-signup').classList.toggle('active',tab==='signup');
+  }
+}
+
+function loginStudent() {
+  const email = document.getElementById('sl-email').value.trim();
+  const pass  = document.getElementById('sl-pass').value;
+  if(!email||!pass) { showToast('⚠️ أدخل البيانات','error'); return; }
+  APP.user = {name:email.split('@')[0], email, role:'student', uni:document.getElementById('sl-uni').value};
+  APP.role = 'student';
+  closeOverlay('overlay-auth-student');
+  enterStudentDash();
+}
+function signupStudent() {
+  const name=document.getElementById('ss-name').value.trim();
+  const email=document.getElementById('ss-email').value.trim();
+  const pass=document.getElementById('ss-pass').value;
+  if(!name||!email||!pass) { showToast('⚠️ أكمل جميع البيانات','error'); return; }
+  APP.user={name,email,role:'student',uni:document.getElementById('ss-uni').value};
+  APP.role='student';
+  closeOverlay('overlay-auth-student');
+  enterStudentDash();
+}
+function guestEnter() {
+  APP.user={name:'زائر',role:'guest'};APP.role='student';
+  closeOverlay('overlay-auth-student');
+  enterStudentDash();
+}
+function loginOwner() {
+  const email=document.getElementById('ol-email').value.trim();
+  const pass=document.getElementById('ol-pass').value;
+  if(!email||!pass){showToast('⚠️ أدخل البيانات','error');return;}
+  APP.user={name:email.split('@')[0],email,role:'owner'};APP.role='owner';
+  closeOverlay('overlay-auth-owner');
+  enterOwnerDash();
+}
+function signupOwner() {
+  const name=document.getElementById('os-name').value.trim();
+  const email=document.getElementById('os-email').value.trim();
+  const pass=document.getElementById('os-pass').value;
+  if(!name||!email||!pass){showToast('⚠️ أكمل البيانات','error');return;}
+  APP.user={name,email,role:'owner'};APP.role='owner';
+  closeOverlay('overlay-auth-owner');
+  enterOwnerDash();
+}
+function logout() { APP.user=null;APP.role=null; showScreen('screen-land'); }
+function heroSearch() {
+  const q=document.getElementById('hero-search-input').value.trim();
+  const loc=document.getElementById('hero-search-loc').value;
+  guestEnter();
+  setTimeout(()=>{
+    if(q) document.getElementById('s-search-inp').value=q;
+    if(loc) document.getElementById('f-loc').value=loc;
+    filterProps();
+  },300);
+}
+
+/* =========================================================
+   STUDENT DASH
+   ========================================================= */
+function enterStudentDash() {
+  const u=APP.user;
+  document.getElementById('s-name').textContent=u.name;
+  document.getElementById('s-uni').textContent=u.uni||'مستأجر';
+  document.getElementById('s-avatar').textContent=u.name.charAt(0).toUpperCase();
+  // Referral code
+  const code='SAKANY-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  document.getElementById('ref-code').textContent=code;
+  filterProps();
+  populateReportSel();
+  initAI();
+  showScreen('screen-student');
+  showToast('أهلاً '+u.name+' 👋','success');
+}
+
+function switchSTab(id, btn) {
+  document.querySelectorAll('.s-tab-content').forEach(t=>t.style.display='none');
+  document.getElementById(id).style.display='';
+  document.querySelectorAll('.s-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else {
+    const tabs = document.querySelectorAll('.s-tab');
+    const map = {'st-search':0,'st-saved':1,'st-bookings':2,'st-payments':3,'st-roommate':4,'st-report':5};
+    if(map[id]!==undefined) tabs[map[id]]?.classList.add('active');
+  }
+  if(id==='st-bookings') renderBookings();
+  if(id==='st-saved') renderSaved();
+  if(id==='st-payments') renderPayments();
+}
+
+/* Props rendering */
+function renderStars(r) {
+  let h='';
+  for(let i=1;i<=5;i++) {
+    if(i<=Math.floor(r)) h+='<span class="star-icon on">★</span>';
+    else if(i-r<1) h+='<span class="star-icon half">★</span>';
+    else h+='<span class="star-icon">★</span>';
+  }
+  return h;
+}
+
+function renderProps(props) {
+  const g=document.getElementById('props-grid');
+  if(!g) return;
+  if(!props.length) {
+    g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--s-text3);font-size:14px;">🔍 لا توجد نتائج بهذه المعايير</div>';
+    return;
+  }
+  g.innerHTML=props.map((p,i)=>`
+    <div class="prop-card" style="animation-delay:${i*0.06}s;">
+      <div class="prop-img-wrap" onclick="openPropDetail(${p.id})">
+        ${p.img
+          ? `<img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=prop-img-placeholder>🏠</div>'">`
+          : '<div class="prop-img-placeholder">🏠</div>'
+        }
+        <div class="prop-img-top">
+          <div style="display:flex;gap:6px;">
+            <div class="prop-period-badge">${p.period}</div>
+            ${p.featured?'<div class="prop-featured-badge">⭐ مميز</div>':''}
+          </div>
+          <button class="prop-save-btn" onclick="event.stopPropagation();toggleSave(${p.id},this)">${APP.savedProps.has(p.id)?'❤️':'🤍'}</button>
+        </div>
+      </div>
+      <div class="prop-body" onclick="openPropDetail(${p.id})">
+        <div class="prop-title">${p.title}</div>
+        <div class="prop-loc">📍 ${p.location}</div>
+        <div class="prop-price-row">
+          <div class="prop-price">${p.price.toLocaleString('ar-EG')} <span class="prop-price-period">جم / ${p.period}</span></div>
+          <div style="display:flex;align-items:center;gap:3px;">
+            <div class="stars">${renderStars(p.rating)}</div>
+            <span class="prop-rating-count">(${p.reviews})</span>
+          </div>
+        </div>
+        <div class="prop-tags">${p.services.map(s=>`<span class="prop-tag">${s}</span>`).join('')}</div>
+      </div>
+      <div class="prop-footer">
+        <button class="btn-book-prop" onclick="startCheckout(${p.id})">احجز الآن</button>
+        <button class="btn-detail-prop" onclick="openPropDetail(${p.id})">التفاصيل</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProps() {
+  const q=(document.getElementById('s-search-inp')?.value||'').toLowerCase().trim();
+  const loc=document.getElementById('f-loc')?.value||'';
+  const per=document.getElementById('f-period')?.value||'';
+  const maxP=parseInt(document.getElementById('f-price')?.value||'6000');
+  const chips=APP.activeFilters.chips;
+  const all=[...APP.properties,...APP.ownerProps];
+  const res=all.filter(p=>{
+    if(q && !p.title.toLowerCase().includes(q) && !p.location.toLowerCase().includes(q)) return false;
+    if(loc && p.location!==loc) return false;
+    if(per && p.period!==per) return false;
+    if(p.price>maxP) return false;
+    for(const c of chips) if(!p.services.includes(c)) return false;
+    return true;
+  });
+  renderProps(res);
+  // Update report select too
+  populateReportSel();
+}
+
+function toggleFPill(el,tag) {
+  if(APP.activeFilters.chips.has(tag)){APP.activeFilters.chips.delete(tag);el.classList.remove('on');}
+  else{APP.activeFilters.chips.add(tag);el.classList.add('on');}
+  filterProps();
+}
+
+function toggleSave(id,btn) {
+  if(APP.savedProps.has(id)){APP.savedProps.delete(id);btn.textContent='🤍';showToast('تمت الإزالة من المحفوظات');}
+  else{APP.savedProps.add(id);btn.textContent='❤️';showToast('تمت الإضافة للمحفوظات ❤️','success');}
+}
+
+function renderSaved() {
+  const el=document.getElementById('saved-list');
+  const saved=[...APP.properties,...APP.ownerProps].filter(p=>APP.savedProps.has(p.id));
+  if(!saved.length){el.innerHTML='<div class="empty-box"><div class="empty-box-icon">❤️</div><div class="empty-box-text">لا توجد عقارات محفوظة بعد.</div></div>';return;}
+  el.innerHTML='<div class="props-grid">'+saved.map((p,i)=>`
+    <div class="prop-card" style="animation-delay:${i*0.06}s;">
+      <div class="prop-img-wrap">
+        ${p.img?`<img src="${p.img}" alt="${p.title}" loading="lazy">` : '<div class="prop-img-placeholder">🏠</div>'}
+        <div class="prop-img-top">
+          <div><div class="prop-period-badge">${p.period}</div></div>
+          <button class="prop-save-btn" onclick="toggleSave(${p.id},this)">❤️</button>
+        </div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-title">${p.title}</div>
+        <div class="prop-loc">📍 ${p.location}</div>
+        <div class="prop-price-row">
+          <div class="prop-price">${p.price.toLocaleString('ar-EG')} <span class="prop-price-period">جم/${p.period}</span></div>
+        </div>
+      </div>
+      <div class="prop-footer"><button class="btn-book-prop" onclick="startCheckout(${p.id})">احجز الآن</button></div>
+    </div>
+  `).join('')+'</div>';
+}
+
+function openPropDetail(id) {
+  const p=[...APP.properties,...APP.ownerProps].find(x=>x.id===id);
+  if(!p) return;
+  APP.selectedPropId=id;
+  document.getElementById('prop-detail-content').innerHTML=`
+    <div class="detail-hero">
+      ${p.img?`<img src="${p.img}" alt="${p.title}">` : '<div class="detail-hero-placeholder">🏠</div>'}
+      <button class="detail-close" onclick="closeOverlay('modal-prop-detail')">✕</button>
+    </div>
+    <div class="detail-body">
+      ${p.featured?'<div class="badge badge-gold" style="margin-bottom:12px;">⭐ عقار مميز</div>':''}
+      <div class="detail-title">${p.title}</div>
+      <div class="detail-meta-row">
+        <div class="detail-meta-item">📍 ${p.location}</div>
+        <div class="detail-meta-item">⏱ ${p.period}</div>
+        <div class="detail-meta-item" style="gap:2px;">
+          <div class="stars">${renderStars(p.rating)}</div>
+          <span style="font-size:12px;color:var(--s-text3);">(${p.reviews} تقييم)</span>
+        </div>
+      </div>
+      <p class="detail-desc">${p.desc}</p>
+      <div class="detail-tags">${p.services.map(s=>`<span style="padding:7px 16px;border-radius:100px;font-size:12px;font-weight:700;background:var(--s-bg);color:var(--s-text);border:1px solid var(--s-border);">${s}</span>`).join('')}</div>
+      <div class="detail-price-row">
+        <div class="detail-price">${p.price.toLocaleString('ar-EG')} <span style="font-size:13px;color:var(--s-text3);font-weight:400;">جم / ${p.period}</span></div>
+        <button class="btn btn-navy btn-lg" onclick="closeOverlay('modal-prop-detail');startCheckout(${p.id})">احجز الآن →</button>
+      </div>
+    </div>
+  `;
+  openOverlay('modal-prop-detail');
+}
+
+/* =========================================================
+   CHECKOUT
+   ========================================================= */
+function startCheckout(id) {
+  APP.checkoutPropId=id;APP.checkoutStep=1;
+  const p=[...APP.properties,...APP.ownerProps].find(x=>x.id===id);
+  if(!p) return;
+  // populate summary
+  const sum=document.getElementById('co-prop-summary');
+  sum.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;">
+    <div><div style="font-size:14px;font-weight:800;color:var(--s-text);">${p.title}</div>
+    <div style="font-size:12px;color:var(--s-text3);">📍 ${p.location}</div></div>
+    <div style="font-size:20px;font-weight:900;color:var(--navy);">${p.price.toLocaleString('ar-EG')} جم</div>
+  </div>`;
+  document.getElementById('co-amount-display').textContent=p.price.toLocaleString('ar-EG')+' جم';
+  // reset steps
+  ['co-step-1','co-step-2','co-step-3','co-step-4'].forEach((s,i)=>document.getElementById(s).style.display=i===0?'':'none');
+  [1,2,3,4].forEach(n=>{
+    const el=document.getElementById('cs-'+n);
+    el.classList.remove('active','done');
+    if(n===1) el.classList.add('active');
+  });
+  [1,2,3].forEach(n=>document.getElementById('cc-'+n).classList.remove('done'));
+  openOverlay('overlay-checkout');
+}
+
+function coNext(step) {
+  if(step===1) {
+    if(!document.getElementById('co-name').value.trim()||!document.getElementById('co-phone').value.trim()){showToast('⚠️ أدخل الاسم والهاتف','error');return;}
+    goCoStep(2);
+  } else if(step===2) {
+    if(!document.getElementById('co-agree').checked){showToast('⚠️ يجب الموافقة على العقد','error');return;}
+    goCoStep(3);
+  } else if(step===3) {
+    goCoStep(4);
+    // Save booking
+    const p=[...APP.properties,...APP.ownerProps].find(x=>x.id===APP.checkoutPropId);
+    const bid='BK-'+Date.now();
+    document.getElementById('booking-id-display').textContent=bid;
+    const bk={id:Date.now(),propId:APP.checkoutPropId,propTitle:p?.title,propImg:p?.img,
+      name:document.getElementById('co-name').value,status:'pending',date:new Date().toLocaleDateString('ar-EG'),bid};
+    APP.bookings.push(bk);
+    APP.bookingRequests.push(bk);
+    APP.payments.push({id:Date.now(),title:p?.title,amount:p?.price,date:bk.date,status:'pending'});
+    updateOwnerStats();
+    renderBookings();
+    renderPayments();
+  }
+}
+
+function goCoStep(n) {
+  ['co-step-1','co-step-2','co-step-3','co-step-4'].forEach((s,i)=>document.getElementById(s).style.display=i===n-1?'':'none');
+  for(let i=1;i<=4;i++) {
+    const el=document.getElementById('cs-'+i);
+    el.classList.remove('active','done');
+    if(i<n) el.classList.add('done');
+    if(i===n) el.classList.add('active');
+  }
+  for(let i=1;i<=3;i++) {
+    document.getElementById('cc-'+i).classList.toggle('done',i<n);
+  }
+  APP.checkoutStep=n;
+}
+
+function selPayment(el) {
+  document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  APP.selectedPayment=el.querySelector('.payment-option-name').textContent;
+}
+
+function receiptLoaded(inp) {
+  if(inp.files[0]){
+    document.getElementById('receipt-icon').textContent='✅';
+    document.getElementById('receipt-text').textContent=inp.files[0].name;
+  }
+}
+
+function renderBookings() {
+  const el=document.getElementById('s-bookings-list');
+  if(!APP.bookings.length){el.innerHTML='<div class="empty-box"><div class="empty-box-icon">📋</div><div class="empty-box-text">لا توجد حجوزات بعد.</div></div>';return;}
+  el.innerHTML=APP.bookings.map(b=>`
+    <div class="booking-row">
+      <div class="booking-thumb">${b.propImg?`<img src="${b.propImg}" alt="">` : '🏠'}</div>
+      <div class="booking-info">
+        <div class="booking-title">${b.propTitle}</div>
+        <div class="booking-meta">📅 ${b.date} • ${b.name}</div>
+      </div>
+      <div class="badge ${b.status==='approved'?'badge-green':b.status==='rejected'?'badge-red':'badge-blue'}">
+        ${b.status==='approved'?'✅ مقبول':b.status==='rejected'?'❌ مرفوض':'⏳ قيد المراجعة'}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPayments() {
+  const el=document.getElementById('payments-list');
+  if(!APP.payments.length){el.innerHTML='<div class="empty-box"><div class="empty-box-icon">💳</div><div class="empty-box-text">لا توجد مدفوعات بعد.</div></div>';return;}
+  el.innerHTML=APP.payments.map(p=>`
+    <div class="booking-row">
+      <div class="booking-thumb" style="font-size:20px;">💳</div>
+      <div class="booking-info">
+        <div class="booking-title">${p.title}</div>
+        <div class="booking-meta">📅 ${p.date}</div>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-size:16px;font-weight:900;color:var(--s-text);">${p.amount?.toLocaleString('ar-EG')} جم</div>
+        <div class="badge ${p.status==='approved'?'badge-green':'badge-blue'}" style="margin-top:4px;">${p.status==='approved'?'✅ مؤكد':'⏳ انتظار'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function populateReportSel() {
+  const sel=document.getElementById('report-prop');
+  if(!sel) return;
+  sel.innerHTML='<option value="">-- اختر العقار --</option>'+
+    [...APP.properties,...APP.ownerProps].map(p=>`<option value="${p.id}">${p.title}</option>`).join('');
+}
+
+function submitReport() {
+  const txt=document.getElementById('report-txt').value.trim();
+  if(!txt){showToast('⚠️ اكتب تفاصيل الشكوى','error');return;}
+  document.getElementById('report-txt').value='';
+  showToast('✅ تم إرسال الشكوى للمسؤول','success');
+}
+
+function copyRef() {
+  const code=document.getElementById('ref-code').textContent;
+  navigator.clipboard.writeText(code).then(()=>showToast('✅ تم نسخ الكود!','success'));
+}
+
+/* =========================================================
+   AI MATCH
+   ========================================================= */
+function initAI() {
+  APP.aiStep=0;APP.aiAnswers={};
+  renderAIStep();
+}
+
+function renderAIStep() {
+  const steps=document.getElementById('ai-steps');
+  if(!steps) return;
+  if(APP.aiStep>=AI_QUESTIONS.length) {
+    // Show result
+    steps.innerHTML=`
+      <div class="ai-q-step" style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:12px;">🎉</div>
+        <div style="font-size:17px;font-weight:800;color:var(--s-text);margin-bottom:8px;">وجدنا سكنك المثالي!</div>
+        <div style="font-size:13px;color:var(--s-text3);margin-bottom:20px;">بناءً على إجاباتك، نقترح عليك:</div>
+        ${getAIResult()}
+        <button class="btn btn-navy btn-full" style="margin-top:16px;" onclick="closeOverlay('overlay-ai');switchSTab('st-search',null)">رؤية كل النتائج</button>
+      </div>`;
+    document.getElementById('ai-prog').style.width='100%';
+    return;
+  }
+  const q=AI_QUESTIONS[APP.aiStep];
+  document.getElementById('ai-prog').style.width=`${(APP.aiStep+1)/AI_QUESTIONS.length*100}%`;
+  steps.innerHTML=`
+    <div class="ai-q-step">
+      <div style="font-size:15px;font-weight:800;color:var(--s-text);margin-bottom:16px;">
+        <span style="color:var(--s-text3);font-size:12px;">السؤال ${APP.aiStep+1} من ${AI_QUESTIONS.length}</span><br>
+        ${q.q}
+      </div>
+      <div class="ai-options">
+        ${q.options.map((o,i)=>`<div class="ai-option" onclick="aiAnswer('${q.key}','${o}',this)">${o}</div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function aiAnswer(key,val,el) {
+  APP.aiAnswers[key]=val;
+  el.classList.add('sel');
+  setTimeout(()=>{APP.aiStep++;renderAIStep();},400);
+}
+
+function getAIResult() {
+  // Simple logic based on budget answer
+  const budget=APP.aiAnswers.budget||'';
+  let rec=APP.properties[0];
+  if(budget.includes('1000')) rec=APP.properties.find(p=>p.price<=1500)||APP.properties[0];
+  else if(budget.includes('2000')) rec=APP.properties.find(p=>p.price>=1500&&p.price<=2200)||APP.properties[0];
+  else if(budget.includes('3500')) rec=APP.properties.find(p=>p.price>=2500)||APP.properties[0];
+  return `
+    <div class="prop-card" style="text-align:right;max-width:340px;margin:0 auto;cursor:auto;">
+      ${rec.img?`<div class="prop-img-wrap" style="pointer-events:none;"><img src="${rec.img}" alt="${rec.title}"></div>`:''}
+      <div class="prop-body">
+        <div class="prop-title">${rec.title}</div>
+        <div class="prop-loc">📍 ${rec.location}</div>
+        <div class="prop-price-row">
+          <div class="prop-price">${rec.price.toLocaleString('ar-EG')} <span class="prop-price-period">جم/${rec.period}</span></div>
+          <div class="stars">${renderStars(rec.rating)}</div>
+        </div>
+      </div>
+      <div class="prop-footer"><button class="btn-book-prop" onclick="closeOverlay('overlay-ai');startCheckout(${rec.id})">احجز الآن</button></div>
+    </div>`;
+}
+
+/* =========================================================
+   OWNER DASH
+   ========================================================= */
+function enterOwnerDash() {
+  const u=APP.user;
+  document.getElementById('o-name').textContent=u.name;
+  document.getElementById('o-avatar').textContent=u.name.charAt(0).toUpperCase();
+  renderOwnerProps();
+  renderOwnerRequests();
+  updateOwnerStats();
+  initAnalyticsChart();
+  initMessages();
+  showScreen('screen-owner');
+  showToast('أهلاً '+u.name+' 🏢','success');
+}
+
+function switchOTab(id,btn) {
+  document.querySelectorAll('.o-tab-content').forEach(t=>t.style.display='none');
+  document.getElementById(id).style.display='';
+  document.querySelectorAll('#screen-owner .tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(id==='ot-docs') renderDocs();
+  if(id==='ot-messages') initMessages();
+}
+
+function updateOwnerStats() {
+  document.getElementById('o-stat-total').textContent=APP.ownerProps.length;
+  document.getElementById('o-stat-active').textContent=APP.ownerProps.filter(p=>p.status==='active').length;
+  document.getElementById('o-stat-req').textContent=APP.bookingRequests.filter(r=>r.status==='pending').length;
+  const rev=APP.payments.filter(p=>p.status==='approved').reduce((a,p)=>a+(p.amount||0),0);
+  document.getElementById('o-stat-rev').textContent=rev.toLocaleString('ar-EG');
+  document.getElementById('wallet-amount').textContent=Math.floor(rev*0.9).toLocaleString('ar-EG');
+}
+
+function toggleAddForm() {
+  const f=document.getElementById('add-form');
+  f.style.display=f.style.display==='none'?'':'none';
+  if(f.style.display!=='none') f.scrollIntoView({behavior:'smooth'});
+}
+
+function previewNewImg() {
+  const url=document.getElementById('n-img-url').value.trim();
+  const prev=document.getElementById('n-img-preview');
+  if(!url) return;
+  prev.src=url;prev.style.display='block';
+  prev.onerror=()=>{showToast('⚠️ تعذر تحميل الصورة','error');prev.style.display='none';};
+}
+
+function saveNewProp() {
+  const title=document.getElementById('n-title').value.trim();
+  const price=parseInt(document.getElementById('n-price').value);
+  const loc=document.getElementById('n-loc').value;
+  if(!title){showToast('⚠️ أدخل العنوان','error');return;}
+  if(!price||isNaN(price)){showToast('⚠️ أدخل سعراً صحيحاً','error');return;}
+  if(!loc){showToast('⚠️ اختر الموقع','error');return;}
+  const services=Array.from(document.querySelectorAll('#n-services input:checked')).map(i=>i.value);
+  const imgUrl=document.getElementById('n-img-url').value.trim();
+  const p={
+    id:Date.now(),title,price,location:loc,period:document.getElementById('n-period').value,
+    desc:document.getElementById('n-desc').value,services,rating:0,reviews:0,
+    img:imgUrl,status:'active'
+  };
+  APP.ownerProps.push(p);APP.properties.push(p);
+  // Reset form
+  ['n-title','n-price','n-desc','n-img-url'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('n-loc').value='';
+  document.querySelectorAll('#n-services input').forEach(i=>i.checked=false);
+  document.getElementById('n-img-preview').style.display='none';
+  toggleAddForm();
+  renderOwnerProps();
+  updateOwnerStats();
+  // Add doc
+  const docs=document.getElementById('o-docs-dynamic');
+  if(docs) docs.innerHTML+=`
+    <div class="doc-item">
+      <div class="doc-icon">🏠</div>
+      <div><div class="doc-name">عقد: ${p.title}</div><div class="doc-meta">مسودة تلقائية • ${new Date().toLocaleDateString('ar-EG')}</div></div>
+      <button class="btn btn-outline-gold btn-sm" style="margin-right:auto;" onclick="showToast('📄 تحميل...','info')">تحميل</button>
+    </div>`;
+  showToast('✅ تم إضافة العقار بنجاح!','success');
+}
+
+function renderOwnerProps() {
+  const g=document.getElementById('o-props-grid');
+  if(!g) return;
+  if(!APP.ownerProps.length){
+    g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:48px;color:rgba(255,255,255,0.25);font-size:14px;">لا توجد عقارات. أضف عقارك الأول!</div>';return;
+  }
+  g.innerHTML=APP.ownerProps.map(p=>`
+    <div class="owner-prop-card">
+      <div class="owner-prop-img">
+        ${p.img?`<img src="${p.img}" alt="${p.title}" loading="lazy">` : '🏠'}
+        <div class="owner-prop-status ${p.status==='active'?'prop-stat-active':'prop-stat-pending'}">${p.status==='active'?'نشط':'معلق'}</div>
+      </div>
+      <div class="owner-prop-body">
+        <div class="owner-prop-title">${p.title}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:8px;">📍 ${p.location}</div>
+        <div class="owner-prop-price">${p.price.toLocaleString('ar-EG')} جم <span style="font-size:12px;color:rgba(255,255,255,0.35);font-weight:400;">/${p.period}</span></div>
+        <div class="owner-prop-actions">
+          <button class="btn btn-navy btn-sm" style="flex:1;" onclick="editOwnerProp(${p.id})">✏️ تعديل</button>
+          <button class="btn btn-sm" style="background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2);" onclick="deleteOwnerProp(${p.id})">🗑️</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function deleteOwnerProp(id) {
+  APP.ownerProps=APP.ownerProps.filter(p=>p.id!==id);
+  APP.properties=APP.properties.filter(p=>p.id!==id);
+  renderOwnerProps();updateOwnerStats();
+  showToast('🗑️ تم حذف العقار');
+}
+
+function editOwnerProp(id) {
+  const p=APP.ownerProps.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('n-title').value=p.title;
+  document.getElementById('n-price').value=p.price;
+  document.getElementById('n-loc').value=p.location;
+  document.getElementById('n-period').value=p.period;
+  document.getElementById('n-desc').value=p.desc||'';
+  document.getElementById('n-img-url').value=p.img||'';
+  if(p.img){const prev=document.getElementById('n-img-preview');prev.src=p.img;prev.style.display='block';}
+  deleteOwnerProp(id);
+  document.getElementById('add-form').style.display='';
+  document.getElementById('add-form').scrollIntoView({behavior:'smooth'});
+}
+
+function renderOwnerRequests() {
+  const el=document.getElementById('o-requests-list');
+  if(!el) return;
+  if(!APP.bookingRequests.length){
+    el.innerHTML='<div class="empty-box" style="background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.06);"><div class="empty-box-icon">📬</div><div class="empty-box-text" style="color:rgba(255,255,255,0.3);">لا توجد طلبات بعد.</div></div>';return;
+  }
+  el.innerHTML=APP.bookingRequests.map(b=>`
+    <div class="booking-req-card">
+      <div class="booking-req-header">
+        <div class="booking-req-info">
+          <div class="booking-req-title">${b.propTitle}</div>
+          <div class="booking-req-meta">👤 ${b.name} • 📅 ${b.date}</div>
+        </div>
+        <div class="booking-req-thumb">${b.propImg?`<img src="${b.propImg}" alt="">` : '🏠'}</div>
+      </div>
+      <div class="badge ${b.status==='approved'?'badge-green':b.status==='rejected'?'badge-red':'badge-blue'}" style="margin-bottom:${b.status==='pending'?'12px':'0'};">
+        ${b.status==='approved'?'✅ مقبول':b.status==='rejected'?'❌ مرفوض':'⏳ قيد المراجعة'}
+      </div>
+      ${b.status==='pending'?`
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-green btn-sm" style="flex:1;" onclick="approveReq(${b.id})">✅ قبول</button>
+          <button class="btn btn-red btn-sm" style="flex:1;" onclick="rejectReq(${b.id})">❌ رفض</button>
+        </div>` : ''}
+    </div>
+  `).join('');
+}
+
+function approveReq(id) {
+  const b=APP.bookingRequests.find(x=>x.id===id);
+  const tb=APP.bookings.find(x=>x.id===id);
+  const tp=APP.payments.find(x=>x.id===id);
+  if(b) b.status='approved';
+  if(tb) tb.status='approved';
+  if(tp) tp.status='approved';
+  renderOwnerRequests();renderBookings();updateOwnerStats();renderPayments();
+  showToast('✅ تم قبول الحجز!','success');
+}
+function rejectReq(id) {
+  const b=APP.bookingRequests.find(x=>x.id===id);
+  const tb=APP.bookings.find(x=>x.id===id);
+  if(b) b.status='rejected';
+  if(tb) tb.status='rejected';
+  renderOwnerRequests();renderBookings();updateOwnerStats();
+  showToast('❌ تم رفض الطلب','error');
+}
+
+function renderDocs() {
+  // docs already partially rendered; no-op
+}
+
+/* =========================================================
+   MESSAGES
+   ========================================================= */
+function initMessages() {
+  const list=document.getElementById('msg-list');
+  if(!list) return;
+  list.innerHTML=APP.messages.map(m=>`
+    <div class="message-item ${APP.activeMsgId===m.id?'active':''}" onclick="openMsg(${m.id})">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="message-name">${m.name}</div>
+        <div class="message-time">الآن</div>
+      </div>
+      <div class="message-preview">${m.msgs[m.msgs.length-1]?.text||''}</div>
+    </div>
+  `).join('');
+}
+
+function openMsg(id) {
+  APP.activeMsgId=id;
+  const m=APP.messages.find(x=>x.id===id);
+  if(!m) return;
+  document.getElementById('chat-name').textContent=m.name;
+  document.getElementById('chat-prop').textContent=m.prop;
+  document.getElementById('chat-avatar').textContent=m.name.charAt(0);
+  const msgs=document.getElementById('chat-msgs');
+  msgs.innerHTML=m.msgs.map(msg=>`
+    <div class="chat-msg ${msg.from==='owner'?'received':'sent'}">${msg.text}</div>
+  `).join('');
+  msgs.scrollTop=msgs.scrollHeight;
+  initMessages();
+}
+
+function sendMsg() {
+  const inp=document.getElementById('chat-inp');
+  const txt=inp.value.trim();
+  if(!txt||!APP.activeMsgId) return;
+  const m=APP.messages.find(x=>x.id===APP.activeMsgId);
+  if(m) m.msgs.push({from:'owner',text:txt});
+  inp.value='';
+  openMsg(APP.activeMsgId);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+filterProps();
+</script>
+</body>
+</html>
